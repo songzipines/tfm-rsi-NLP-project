@@ -1,0 +1,80 @@
+{
+  "task_id": 363712,
+  "status": "ready",
+  "dataset_id": 46979,
+  "dataset_name": "jm1",
+  "dataset_version": 3,
+  "task_type_id": 1,
+  "target_name": "defects",
+  "rows": 10885,
+  "features": 21,
+  "feature_names": [
+    "loc",
+    "v(g)",
+    "ev(g)",
+    "iv(g)",
+    "n",
+    "v",
+    "l",
+    "d",
+    "i",
+    "e",
+    "b",
+    "t",
+    "lOCode",
+    "lOComment",
+    "lOBlank",
+    "locCodeAndComment",
+    "uniq_Op",
+    "uniq_Opnd",
+    "total_Op",
+    "total_Opnd",
+    "branchCount"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125396/jm1.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363712",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 402339,
+      "sha256": "995c61e0db5172db7b1c5ee67ca30ba1b59d7ade98ab68d257e6b020d6abb56f"
+    },
+    "y.parquet": {
+      "bytes": 2471,
+      "sha256": "a731599c976e3b7f66bdaed5800f9962fae5b3f2d33da59083d9eae03e6655cf"
+    },
+    "splits.npz": {
+      "bytes": 858372,
+      "sha256": "0e14f7ef1220b697d53c869b35e4933d2940ef9c02903c7e68547af3a6e71b7d"
+    }
+  }
+}

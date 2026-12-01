@@ -1,0 +1,60 @@
+{
+  "task_id": 363699,
+  "status": "ready",
+  "dataset_id": 46955,
+  "dataset_name": "SDSS17",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "ObjectType",
+  "rows": 78053,
+  "features": 11,
+  "feature_names": [
+    "alpha",
+    "delta",
+    "u",
+    "g",
+    "r",
+    "i",
+    "z",
+    "cam_col",
+    "redshift",
+    "plate",
+    "fiber_ID"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "license": "Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125266/SDSS17.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363699",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 6316967,
+      "sha256": "12174c6b9d76a34851a35aa3079cd9663675f658b939e089facb3168d43209cf"
+    },
+    "y.parquet": {
+      "bytes": 21210,
+      "sha256": "94625f2e9d3db18d3f9e33eab54f639af84c4c5fadb592dbffc0251c3da05c3c"
+    },
+    "splits.npz": {
+      "bytes": 6800392,
+      "sha256": "6e387aa828fa28a6186cc68ad76ffbf170052506e35b275545f4fe537b76d6df"
+    }
+  }
+}

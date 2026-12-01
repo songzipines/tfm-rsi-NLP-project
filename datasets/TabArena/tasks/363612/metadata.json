@@ -1,0 +1,48 @@
+{
+  "task_id": 363612,
+  "status": "ready",
+  "dataset_id": 46904,
+  "dataset_name": "airfoil_self_noise",
+  "dataset_version": 9,
+  "task_type_id": 2,
+  "target_name": "scaled-sound-pressure",
+  "rows": 1503,
+  "features": 5,
+  "feature_names": [
+    "frequency",
+    "attack-angle",
+    "chord-length",
+    "free-stream-velocity",
+    "suction-side-displacement-thickness"
+  ],
+  "categorical_indicator": [
+    false,
+    true,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125215/airfoil_self_noise.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363612",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 9297,
+      "sha256": "5b04691f4f831b7c54cfbb9b126f431e11a59a64e79bccd796b7284d9c128e3e"
+    },
+    "y.parquet": {
+      "bytes": 10627,
+      "sha256": "f21994d22a1d950f019a86728783b808ea0e8ceda96a8304b4c84845da94375e"
+    },
+    "splits.npz": {
+      "bytes": 114437,
+      "sha256": "efe3feffd00f04856c4cf9f284dc01eaed455c73175c4b58c6022392e17e9f07"
+    }
+  }
+}

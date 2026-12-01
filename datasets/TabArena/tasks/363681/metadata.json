@@ -1,0 +1,86 @@
+{
+  "task_id": 363681,
+  "status": "ready",
+  "dataset_id": 46937,
+  "dataset_name": "in_vehicle_coupon_recommendation",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "AcceptCoupon",
+  "rows": 12684,
+  "features": 24,
+  "feature_names": [
+    "destination",
+    "passenger",
+    "weather",
+    "temperature",
+    "time",
+    "coupon",
+    "expiration",
+    "gender",
+    "age",
+    "maritalStatus",
+    "has_children",
+    "education",
+    "occupation",
+    "income",
+    "car",
+    "Bar",
+    "CoffeeHouse",
+    "CarryAway",
+    "RestaurantLessThan20",
+    "Restaurant20To50",
+    "toCoupon_GEQ15min",
+    "toCoupon_GEQ25min",
+    "direction_same",
+    "direction_opp"
+  ],
+  "categorical_indicator": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125248/in_vehicle_coupon_recommendation.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363681",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 105670,
+      "sha256": "f5e83800c91f10a739e86bf2f5c0684465e2464a751769999f75a3e9f6f38bab"
+    },
+    "y.parquet": {
+      "bytes": 2945,
+      "sha256": "770422032265ae8de7f292ed3df05ab5877833632019cd81f2ef8a70fc6790d4"
+    },
+    "splits.npz": {
+      "bytes": 1006416,
+      "sha256": "17f254e06dbc8227808d65cea3555916dc2c75520b01d6f5a5a42815d0d9d109"
+    }
+  }
+}

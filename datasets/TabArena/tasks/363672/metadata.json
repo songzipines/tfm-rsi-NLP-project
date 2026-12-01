@@ -1,0 +1,56 @@
+{
+  "task_id": 363672,
+  "status": "ready",
+  "dataset_id": 46928,
+  "dataset_name": "Food_Delivery_Time",
+  "dataset_version": 1,
+  "task_type_id": 2,
+  "target_name": "Time_taken(min)",
+  "rows": 45451,
+  "features": 9,
+  "feature_names": [
+    "Delivery_person_ID",
+    "Delivery_person_Age",
+    "Delivery_person_Ratings",
+    "Restaurant_latitude",
+    "Restaurant_longitude",
+    "Delivery_location_latitude",
+    "Delivery_location_longitude",
+    "Type_of_order",
+    "Type_of_vehicle"
+  ],
+  "categorical_indicator": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+  ],
+  "license": "Database Contents License (DbCL) v1.0",
+  "source_url": "https://openml.org/data/v1/download/22125239/Food_Delivery_Time.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363672",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 488818,
+      "sha256": "a1e870ab771048cdefb578b5403197ecf691ffc899f8df4c607c8d87a339f29b"
+    },
+    "y.parquet": {
+      "bytes": 35640,
+      "sha256": "dd34cf174df064d1fa160fc56a9342350c3e139eed20a3a6173235113400d663"
+    },
+    "splits.npz": {
+      "bytes": 3845759,
+      "sha256": "6a164b23d21f1f00e098eab7cc08b2ccea8dfdfff9c07d1f3b552d2d97816ca8"
+    }
+  }
+}

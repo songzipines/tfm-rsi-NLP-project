@@ -1,0 +1,46 @@
+{
+  "task_id": 363621,
+  "status": "ready",
+  "dataset_id": 46913,
+  "dataset_name": "blood-transfusion-service-center",
+  "dataset_version": 2,
+  "task_type_id": 1,
+  "target_name": "DonatedBloodInMarch2007",
+  "rows": 748,
+  "features": 4,
+  "feature_names": [
+    "MonthsSinceLastDonation",
+    "NumberOfDonations",
+    "TotalBloodDonated",
+    "MonthsSinceFirstDonation"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125224/blood-transfusion-service-center.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363621",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 6167,
+      "sha256": "97455a64993d18336c21ccb206a51fde15aeb43296a22e04e909443de075b9e5"
+    },
+    "y.parquet": {
+      "bytes": 1411,
+      "sha256": "c7393e873b135f165acaf738abd7afdedce3b10051013ff3836f38297fb9e08e"
+    },
+    "splits.npz": {
+      "bytes": 60647,
+      "sha256": "05d2d2dae9c47108f2fe4cabb47281fd937b5cbc4cdddc96275197dee192eab5"
+    }
+  }
+}

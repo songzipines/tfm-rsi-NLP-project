@@ -1,0 +1,68 @@
+{
+  "task_id": 363700,
+  "status": "ready",
+  "dataset_id": 46956,
+  "dataset_name": "seismic-bumps",
+  "dataset_version": 4,
+  "task_type_id": 1,
+  "target_name": "HighEnergySeismicBump",
+  "rows": 2584,
+  "features": 15,
+  "feature_names": [
+    "seismic",
+    "seismoacoustic",
+    "shift",
+    "genergy",
+    "gpuls",
+    "gdenergy",
+    "gdpuls",
+    "ghazard",
+    "nbumps",
+    "nbumps2",
+    "nbumps3",
+    "nbumps4",
+    "nbumps5",
+    "energy",
+    "maxenergy"
+  ],
+  "categorical_indicator": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125267/seismic-bumps.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363700",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 51243,
+      "sha256": "4e7b8c064143cadfb33901be91664206ea488d4d81464ca905c30f7059eaa814"
+    },
+    "y.parquet": {
+      "bytes": 1606,
+      "sha256": "a200ee0ef8601cd15b1f23eedbf2e80aa70790cdc11be25e97e06e2b4e5bf41e"
+    },
+    "splits.npz": {
+      "bytes": 194878,
+      "sha256": "c76dc4c58fe011645c268447748c9a963be4156c3700383492f9c13881e1e773"
+    }
+  }
+}

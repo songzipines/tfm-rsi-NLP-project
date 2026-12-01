@@ -1,0 +1,50 @@
+{
+  "task_id": 363685,
+  "status": "ready",
+  "dataset_id": 46941,
+  "dataset_name": "maternal_health_risk",
+  "dataset_version": 3,
+  "task_type_id": 1,
+  "target_name": "RiskLevel",
+  "rows": 1014,
+  "features": 6,
+  "feature_names": [
+    "Age",
+    "SystolicBP",
+    "DiastolicBP",
+    "BS",
+    "BodyTemp",
+    "HeartRate"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125252/maternal_health_risk.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363685",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 7802,
+      "sha256": "966a200a50b7a50f0560e30fde030be5b14e0799fc2e22e1c4e2445736b8aa99"
+    },
+    "y.parquet": {
+      "bytes": 1597,
+      "sha256": "a98bca741a18cd2f3574d19cef2539239f014eb8b9fdd159045e37938431d479"
+    },
+    "splits.npz": {
+      "bytes": 79468,
+      "sha256": "264b1b749a25eb30e39af7d20a2a74a7025caeac29362a10c633bcc1c7b2d1c2"
+    }
+  }
+}

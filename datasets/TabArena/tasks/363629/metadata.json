@@ -1,0 +1,54 @@
+{
+  "task_id": 363629,
+  "status": "ready",
+  "dataset_id": 46921,
+  "dataset_name": "diabetes",
+  "dataset_version": 7,
+  "task_type_id": 1,
+  "target_name": "TestedPositiveForDiabetes",
+  "rows": 768,
+  "features": 8,
+  "feature_names": [
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC0: Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125232/diabetes.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363629",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 15971,
+      "sha256": "020999ebcce8092a2d2c8daa71117e9bceaaee5db97bc8c8d72dd0a2d28216e6"
+    },
+    "y.parquet": {
+      "bytes": 1396,
+      "sha256": "8546404a0d13d81580028cf4f56228fb15c8e173d7a17cf11d931694b38ae042"
+    },
+    "splits.npz": {
+      "bytes": 61797,
+      "sha256": "156d9728ea256ec0db1e35aaadabf701b3a7d8b3e38768ba2fce986cbb3f8af9"
+    }
+  }
+}

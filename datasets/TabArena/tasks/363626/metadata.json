@@ -1,0 +1,78 @@
+{
+  "task_id": 363626,
+  "status": "ready",
+  "dataset_id": 46918,
+  "dataset_name": "credit-g",
+  "dataset_version": 5,
+  "task_type_id": 1,
+  "target_name": "good_or_bad_customer",
+  "rows": 1000,
+  "features": 20,
+  "feature_names": [
+    "checking_status",
+    "duration_months",
+    "credit_history",
+    "credit_purpose",
+    "credit_amount",
+    "savings_status",
+    "employment_since",
+    "installment_rate_percent",
+    "personal_status_sex",
+    "other_debtors",
+    "residence_since",
+    "property",
+    "age_years",
+    "other_installment_plans",
+    "housing",
+    "existing_credits_count",
+    "job",
+    "people_liable",
+    "telephone",
+    "foreign_worker"
+  ],
+  "categorical_indicator": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125229/credit-g.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363626",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 26748,
+      "sha256": "d0ed8feb3081e9207528906b3129c34af8c0f2b0e2e38fd8e07617931f7a8532"
+    },
+    "y.parquet": {
+      "bytes": 1443,
+      "sha256": "54ebf23be6e0f25f79718c9aed6def6d7e03693c986633025d5b250e356df651"
+    },
+    "splits.npz": {
+      "bytes": 78756,
+      "sha256": "a882e5739da85e138928afab619a7b0aa8358181b175497995c433801b4b01da"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-01",
+  "status": "passed",
+  "data_files_hashed": 2618,
+  "data_files_in_git_archive_including_checksums": 2619,
+  "upstream_payload_files_matched": 2562,
+  "data_bytes_excluding_checksums": 823824737,
+  "largest_file_bytes": 34680327,
+  "git_archive_bytes": 375127388,
+  "git_archive_all_data_hashes_match": true,
+  "uses_git_lfs": false,
+  "tabarena_tasks_loaded_at_r0_f0_s0": 51,
+  "talent_tasks_loaded_all_train_val_test": 300,
+  "talent_task_types": {
+    "binclass": 120,
+    "multiclass": 80,
+    "regression": 100
+  },
+  "powershell_publish_script_syntax": "passed",
+  "remote_publication": "pending_user_publish",
+  "remote_note": "Local GitHub API access failed; no remote repository or upload was confirmed.",
+  "scope": "Data integrity and loading only; no TFM training or LLM/RSI experiment."
+}

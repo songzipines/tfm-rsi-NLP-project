@@ -1,0 +1,80 @@
+{
+  "task_id": 363628,
+  "status": "ready",
+  "dataset_id": 46920,
+  "dataset_name": "customer_satisfaction_in_airline",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "satisfaction",
+  "rows": 129880,
+  "features": 21,
+  "feature_names": [
+    "CustomerType",
+    "Age",
+    "TypeofTravel",
+    "Class",
+    "FlightDistance",
+    "Seatcomfort",
+    "DepartureArrivaltimeconvenient",
+    "Foodanddrink",
+    "Gatelocation",
+    "Inflightwifiservice",
+    "Inflightentertainment",
+    "Onlinesupport",
+    "EaseofOnlinebooking",
+    "Onboardservice",
+    "Legroomservice",
+    "Baggagehandling",
+    "Checkinservice",
+    "Cleanliness",
+    "Onlineboarding",
+    "DepartureDelayinMinutes",
+    "ArrivalDelayinMinutes"
+  ],
+  "categorical_indicator": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "license": "CC0: Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125231/customer_satisfaction_in_airline.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363628",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 1376259,
+      "sha256": "094da11e6a6dff03edacb38d06ff18b181b38b6f5ede807a4b69139fc069e328"
+    },
+    "y.parquet": {
+      "bytes": 18487,
+      "sha256": "9f5fcffd4c0f3dff3b958e4811e408b066038f16c3e0ab8ee67cd569e96d92ae"
+    },
+    "splits.npz": {
+      "bytes": 11628946,
+      "sha256": "c560a25bfe72cba9158e9d4875a8302fade5d79d997be78021e60cb0107918a0"
+    }
+  }
+}

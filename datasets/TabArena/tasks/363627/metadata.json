@@ -1,0 +1,84 @@
+{
+  "task_id": 363627,
+  "status": "ready",
+  "dataset_id": 46919,
+  "dataset_name": "credit_card_clients_default",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "DefaultOnPaymentNextMonth",
+  "rows": 30000,
+  "features": 23,
+  "feature_names": [
+    "LIMIT_BAL",
+    "SEX",
+    "EDUCATION",
+    "MARRIAGE",
+    "AGE",
+    "PAY_0",
+    "PAY_2",
+    "PAY_3",
+    "PAY_4",
+    "PAY_5",
+    "PAY_6",
+    "BILL_AMT1",
+    "BILL_AMT2",
+    "BILL_AMT3",
+    "BILL_AMT4",
+    "BILL_AMT5",
+    "BILL_AMT6",
+    "PAY_AMT1",
+    "PAY_AMT2",
+    "PAY_AMT3",
+    "PAY_AMT4",
+    "PAY_AMT5",
+    "PAY_AMT6"
+  ],
+  "categorical_indicator": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125230/credit_card_clients_default.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363627",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 1567921,
+      "sha256": "2a01c29516dd8df0e6b266efe8c7da1ffc3dbb2b1dd0b0f4fb95e3b6b6a996e9"
+    },
+    "y.parquet": {
+      "bytes": 5784,
+      "sha256": "84e6c032fb1cdf2ad447594cdf63a982fc948a2e9d202c8d4477243c084bbc40"
+    },
+    "splits.npz": {
+      "bytes": 2485469,
+      "sha256": "5885fb1586845f4a4c983e41ea21ba66232e2be7ae1aadb2bb611e7006b585fa"
+    }
+  }
+}

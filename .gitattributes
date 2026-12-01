@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.ps1 text eol=crlf
+*.npy binary
+*.npz binary
+*.parquet binary
+# Preserve the exact upstream bytes, including JSON newlines, for SHA-256 checks.
+datasets/** -text

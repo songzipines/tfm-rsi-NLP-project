@@ -1,0 +1,50 @@
+{
+  "task_id": 363675,
+  "status": "ready",
+  "dataset_id": 46931,
+  "dataset_name": "healthcare_insurance_expenses",
+  "dataset_version": 1,
+  "task_type_id": 2,
+  "target_name": "charges",
+  "rows": 1338,
+  "features": 6,
+  "feature_names": [
+    "age",
+    "sex",
+    "bmi",
+    "children",
+    "smoker",
+    "region"
+  ],
+  "categorical_indicator": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    true
+  ],
+  "license": "Database Contents License (DbCL) v1.0",
+  "source_url": "https://openml.org/data/v1/download/22125242/healthcare_insurance_expenses.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363675",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 10800,
+      "sha256": "150f00d6959e693e4f8782bdedc57af08f54620f9e07f8057bc1e5e3eb9554d4"
+    },
+    "y.parquet": {
+      "bytes": 13774,
+      "sha256": "647b4f3a5336241ce8c8041b9d846d7c9b1f3ada21c3d6e061debec1e5f78135"
+    },
+    "splits.npz": {
+      "bytes": 103278,
+      "sha256": "88be26ac33a38908d300ce13edd14fabc5b9a9117e01662aa2030ee8b4aa219c"
+    }
+  }
+}

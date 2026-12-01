@@ -1,0 +1,62 @@
+{
+  "task_id": 363708,
+  "status": "ready",
+  "dataset_id": 46964,
+  "dataset_name": "wine_quality",
+  "dataset_version": 7,
+  "task_type_id": 2,
+  "target_name": "median_wine_quality",
+  "rows": 6497,
+  "features": 12,
+  "feature_names": [
+    "fixed_acidity",
+    "volatile_acidity",
+    "citric_acid",
+    "residual_sugar",
+    "chlorides",
+    "free_sulfur_dioxide",
+    "total_sulfur_dioxide",
+    "density",
+    "pH",
+    "sulphates",
+    "alcohol",
+    "wine_color"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125275/wine_quality.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363708",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 94929,
+      "sha256": "5d727766c8866ff49e2846132fbae6ea6f0f65be7e5c4a10fabfd9ecf9d0392e"
+    },
+    "y.parquet": {
+      "bytes": 3634,
+      "sha256": "d42695af430a4f6587835526a3ff90f14f58596325ec25ee0ab3418e837c7889"
+    },
+    "splits.npz": {
+      "bytes": 500110,
+      "sha256": "b22b9e8211c901a555a3085fbb5b46d918f385f003a6a005790c4906f919d7ad"
+    }
+  }
+}

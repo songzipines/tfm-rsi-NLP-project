@@ -1,0 +1,56 @@
+{
+  "task_id": 363693,
+  "status": "ready",
+  "dataset_id": 46949,
+  "dataset_name": "physiochemical_protein",
+  "dataset_version": 8,
+  "task_type_id": 2,
+  "target_name": "ResidualSize",
+  "rows": 45730,
+  "features": 9,
+  "feature_names": [
+    "TotalSurfaceArea",
+    "NonPolarExposedArea",
+    "FracExposedNonPolarResidue",
+    "FracExposedNonPolarPart",
+    "MassWeightedExposedArea",
+    "AvgDeviationExposedArea",
+    "EuclideanDistance",
+    "SecondaryStructurePenalty",
+    "SpatialDistNK"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125260/physiochemical_protein.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363693",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 2553425,
+      "sha256": "6077584f8db3dba6113b3aee3c2ab45bcde37156b53670b922781fc154811e32"
+    },
+    "y.parquet": {
+      "bytes": 159318,
+      "sha256": "66a5dd77ca0b43905a838b9ebfc339b742267c6254bd73da3d256d3668fe77fc"
+    },
+    "splits.npz": {
+      "bytes": 3870344,
+      "sha256": "60fcf89223b13f51c0cdee8e90c85b51d76d4a221ba682d1de90ceeed5a41589"
+    }
+  }
+}

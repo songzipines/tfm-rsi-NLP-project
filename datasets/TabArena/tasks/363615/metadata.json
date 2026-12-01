@@ -1,0 +1,52 @@
+{
+  "task_id": 363615,
+  "status": "ready",
+  "dataset_id": 46907,
+  "dataset_name": "Another-Dataset-on-used-Fiat-500",
+  "dataset_version": 1,
+  "task_type_id": 2,
+  "target_name": "price",
+  "rows": 1538,
+  "features": 7,
+  "feature_names": [
+    "model",
+    "engine_power",
+    "age_in_days",
+    "km",
+    "previous_owners",
+    "lat",
+    "lon"
+  ],
+  "categorical_indicator": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC0: Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125218/Another-Dataset-on-used-Fiat-500.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363615",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 22973,
+      "sha256": "bdcda9e70e39392a78b9700bbf0da40226774e0efdb0b54f84b916c2a84c1a47"
+    },
+    "y.parquet": {
+      "bytes": 3694,
+      "sha256": "612a9542b44f8de2ebeccb53aec48ed05e55adff44fb7a30ce091bb205282ab4"
+    },
+    "splits.npz": {
+      "bytes": 116762,
+      "sha256": "91dce847972d083d9f3e55b81edfc547508e89256177740e222d93ee4fccaa8b"
+    }
+  }
+}

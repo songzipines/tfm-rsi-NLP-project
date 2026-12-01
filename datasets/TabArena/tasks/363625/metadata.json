@@ -1,0 +1,54 @@
+{
+  "task_id": 363625,
+  "status": "ready",
+  "dataset_id": 46917,
+  "dataset_name": "concrete_compressive_strength",
+  "dataset_version": 8,
+  "task_type_id": 2,
+  "target_name": "ConcreteCompressiveStrength",
+  "rows": 1030,
+  "features": 8,
+  "feature_names": [
+    "Cement",
+    "BlastFurnaceSlag",
+    "FlyAsh",
+    "Water",
+    "Superplasticizer",
+    "CoarseAggregate",
+    "FineAggregate",
+    "Age"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125228/concrete_compressive_strength.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363625",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 20577,
+      "sha256": "97a4d2ae9ffd11846ee98330f107a89cfcf69266c8cd56d00fcdaa5b15abe927"
+    },
+    "y.parquet": {
+      "bytes": 10021,
+      "sha256": "c3b0ea68a1d510af62201506e1d9fdab5f8854d35dd10d30a2352d13b4104c78"
+    },
+    "splits.npz": {
+      "bytes": 80777,
+      "sha256": "ec2cf8663aa45341c8c82c466440f9b7932d79a1c6d00b63be31c679f818c3fb"
+    }
+  }
+}

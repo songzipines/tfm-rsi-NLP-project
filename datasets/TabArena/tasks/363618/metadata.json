@@ -1,0 +1,64 @@
+{
+  "task_id": 363618,
+  "status": "ready",
+  "dataset_id": 46910,
+  "dataset_name": "bank-marketing",
+  "dataset_version": 10,
+  "task_type_id": 1,
+  "target_name": "SubscribeTermDeposit",
+  "rows": 45211,
+  "features": 13,
+  "feature_names": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "categorical_indicator": [
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125221/bank-marketing.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363618",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 315744,
+      "sha256": "e71c31743b62cd760184e4f212047a113f59a1b3f4207e5155daff75be5f7b61"
+    },
+    "y.parquet": {
+      "bytes": 8001,
+      "sha256": "462a31820120925bfaa8a9410b6c14c4c6098b4bd32d264d6cefe02cf32bb35f"
+    },
+    "splits.npz": {
+      "bytes": 3825433,
+      "sha256": "463dcc6ace23832213fdb85e4f7791cd8e07902340056d101928cf5625b27c97"
+    }
+  }
+}

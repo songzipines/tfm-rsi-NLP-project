@@ -1,0 +1,50 @@
+{
+  "task_id": 363671,
+  "status": "ready",
+  "dataset_id": 46927,
+  "dataset_name": "Fitness_Club",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "attended",
+  "rows": 1500,
+  "features": 6,
+  "feature_names": [
+    "months_as_member",
+    "weight",
+    "days_before",
+    "day_of_week",
+    "time",
+    "category"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "license": "Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125238/Fitness_Club.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363671",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 16023,
+      "sha256": "90880521dc7e4054338fe90f032788ae2c457a261b63b1ca24f451ed834577f4"
+    },
+    "y.parquet": {
+      "bytes": 1498,
+      "sha256": "e19a6cc052f8087a157aa4efd5833bc3aa31b98b4b89aa7c2508ded6633aeb90"
+    },
+    "splits.npz": {
+      "bytes": 114328,
+      "sha256": "1560ef68ace569f77129fa4df003f7ee1794d558089e7c6ac36ede4e8fceaa50"
+    }
+  }
+}

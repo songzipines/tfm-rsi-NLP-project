@@ -1,0 +1,50 @@
+{
+  "task_id": 363698,
+  "status": "ready",
+  "dataset_id": 46954,
+  "dataset_name": "QSAR_fish_toxicity",
+  "dataset_version": 8,
+  "task_type_id": 2,
+  "target_name": "LC50",
+  "rows": 907,
+  "features": 6,
+  "feature_names": [
+    "CIC0",
+    "SM1_Dz(Z)",
+    "GATS1i",
+    "NdsCH",
+    "NdssC",
+    "MLOGP"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125265/QSAR_fish_toxicity.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363698",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 17876,
+      "sha256": "6483d9644566a406d3b769d9c35ed9cfe5da59633fe93e3fd6222576f5de3b1c"
+    },
+    "y.parquet": {
+      "bytes": 6452,
+      "sha256": "abe14e47c2864d1194edd682143c3c4414b203408d2f8f52d01dbaeb2133047d"
+    },
+    "splits.npz": {
+      "bytes": 72576,
+      "sha256": "11c538024e4560f6f726d2c20318ab9532c33928f07764452c5c211e5de3e608"
+    }
+  }
+}

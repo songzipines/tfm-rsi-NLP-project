@@ -1,0 +1,84 @@
+{
+  "task_id": 363676,
+  "status": "ready",
+  "dataset_id": 46932,
+  "dataset_name": "heloc",
+  "dataset_version": 3,
+  "task_type_id": 1,
+  "target_name": "RiskPerformance",
+  "rows": 10459,
+  "features": 23,
+  "feature_names": [
+    "ExternalRiskEstimate",
+    "MSinceOldestTradeOpen",
+    "MSinceMostRecentTradeOpen",
+    "AverageMInFile",
+    "NumSatisfactoryTrades",
+    "NumTrades60Ever2DerogPubRec",
+    "NumTrades90Ever2DerogPubRec",
+    "PercentTradesNeverDelq",
+    "MSinceMostRecentDelq",
+    "MaxDelq2PublicRecLast12M",
+    "MaxDelqEver",
+    "NumTotalTrades",
+    "NumTradesOpeninLast12M",
+    "PercentInstallTrades",
+    "MSinceMostRecentInqexcl7days",
+    "NumInqLast6M",
+    "NumInqLast6Mexcl7days",
+    "NetFractionRevolvingBurden",
+    "NetFractionInstallBurden",
+    "NumRevolvingTradesWBalance",
+    "NumInstallTradesWBalance",
+    "NumBank2NatlTradesWHighUtilization",
+    "PercentTradesWBalance"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "Public",
+  "source_url": "https://openml.org/data/v1/download/22125243/heloc.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363676",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 204683,
+      "sha256": "3d49a69c815f5b3c7f652aecde9189ffeab6aef0291a162fb919f8b4dc82f085"
+    },
+    "y.parquet": {
+      "bytes": 2661,
+      "sha256": "8c7f8589d25ca9feb4ca02256591a29d515fbf6c95bf28ca8f2e9cbaf75c9449"
+    },
+    "splits.npz": {
+      "bytes": 823491,
+      "sha256": "e17764437d07341910867960d9e155467968035836227a2368aabce60a8fb4c9"
+    }
+  }
+}

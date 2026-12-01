@@ -1,0 +1,15 @@
+# All selected datasets are intentionally tracked by ordinary Git.
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+outputs/
+runs/
+checkpoints/
+*.log

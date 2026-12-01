@@ -1,0 +1,76 @@
+{
+  "task_id": 363623,
+  "status": "ready",
+  "dataset_id": 46915,
+  "dataset_name": "churn",
+  "dataset_version": 4,
+  "task_type_id": 1,
+  "target_name": "CustomerChurned",
+  "rows": 5000,
+  "features": 19,
+  "feature_names": [
+    "state",
+    "account_length",
+    "area_code",
+    "international_plan",
+    "voice_mail_plan",
+    "number_vmail_messages",
+    "total_day_minutes",
+    "total_day_calls",
+    "total_day_charge",
+    "total_eve_minutes",
+    "total_eve_calls",
+    "total_eve_charge",
+    "total_night_minutes",
+    "total_night_calls",
+    "total_night_charge",
+    "total_intl_minutes",
+    "total_intl_calls",
+    "total_intl_charge",
+    "number_customer_service_calls"
+  ],
+  "categorical_indicator": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "MIT License",
+  "source_url": "https://openml.org/data/v1/download/22125226/churn.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363623",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 146121,
+      "sha256": "df215b94b1df3540764a8d18c41c8db1ec8b9126bcb769208d06938f0affd335"
+    },
+    "y.parquet": {
+      "bytes": 2103,
+      "sha256": "541cde3712c5107ebd549a6816c6eb8136390b6d6763ebc9e2d99ac1585a6c89"
+    },
+    "splits.npz": {
+      "bytes": 381154,
+      "sha256": "c4b48987e2cb5be2c4d70bc4980ffd9566d3255ab5f0820de596c6ae288a7b7d"
+    }
+  }
+}

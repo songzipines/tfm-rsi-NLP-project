@@ -1,0 +1,56 @@
+{
+  "task_id": 363631,
+  "status": "ready",
+  "dataset_id": 46923,
+  "dataset_name": "diamonds",
+  "dataset_version": 9,
+  "task_type_id": 2,
+  "target_name": "price",
+  "rows": 53940,
+  "features": 9,
+  "feature_names": [
+    "carat",
+    "cut",
+    "color",
+    "clarity",
+    "depth",
+    "table",
+    "x",
+    "y",
+    "z"
+  ],
+  "categorical_indicator": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "MIT License",
+  "source_url": "https://openml.org/data/v1/download/22125234/diamonds.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363631",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 431762,
+      "sha256": "1f3e42430790974f6c99527311e57c469049ed21db516ac51df6ade4cde332f7"
+    },
+    "y.parquet": {
+      "bytes": 140468,
+      "sha256": "37da98515326e3b92d9992df7bd5f605de47fe75a9277a6ffd050ce6a29d66e8"
+    },
+    "splits.npz": {
+      "bytes": 4605601,
+      "sha256": "69eb8afede55ba6374ece25cd7ec0389c79279f1070890478c9aace0d1b565d8"
+    }
+  }
+}

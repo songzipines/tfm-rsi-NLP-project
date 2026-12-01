@@ -1,0 +1,58 @@
+{
+  "task_id": 363619,
+  "status": "ready",
+  "dataset_id": 46911,
+  "dataset_name": "Bank_Customer_Churn",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "churn",
+  "rows": 10000,
+  "features": 10,
+  "feature_names": [
+    "credit_score",
+    "country",
+    "gender",
+    "age",
+    "tenure",
+    "balance",
+    "products_number",
+    "credit_card",
+    "active_member",
+    "estimated_salary"
+  ],
+  "categorical_indicator": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false
+  ],
+  "license": "Public",
+  "source_url": "https://openml.org/data/v1/download/22125222/Bank_Customer_Churn.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363619",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 171191,
+      "sha256": "644b1bc9feb5eeeaabdb9063739ac49361895e04606f00b5b106e5d5c8a83d6b"
+    },
+    "y.parquet": {
+      "bytes": 2787,
+      "sha256": "3ff4643700b432ef4fe5537e0993cd3aac751600596d0ddcea15c36ad522f939"
+    },
+    "splits.npz": {
+      "bytes": 786113,
+      "sha256": "aa19242eeb317aff8d1cc8f5f3001cac4ddcb738d687af26885a8805a08c460e"
+    }
+  }
+}

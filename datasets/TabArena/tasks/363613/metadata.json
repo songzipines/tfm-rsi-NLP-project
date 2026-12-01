@@ -1,0 +1,56 @@
+{
+  "task_id": 363613,
+  "status": "ready",
+  "dataset_id": 46905,
+  "dataset_name": "Amazon_employee_access",
+  "dataset_version": 3,
+  "task_type_id": 1,
+  "target_name": "ResourceApproved",
+  "rows": 32769,
+  "features": 9,
+  "feature_names": [
+    "RESOURCE",
+    "MGR_ID",
+    "ROLE_ROLLUP_1",
+    "ROLE_ROLLUP_2",
+    "ROLE_DEPTNAME",
+    "ROLE_TITLE",
+    "ROLE_FAMILY_DESC",
+    "ROLE_FAMILY",
+    "ROLE_CODE"
+  ],
+  "categorical_indicator": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "license": "Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125216/Amazon_employee_access.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363613",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 433192,
+      "sha256": "28d20d6885471b701472c32f8c19672cd7b2618a9871ff87fa6f268a1261ce7b"
+    },
+    "y.parquet": {
+      "bytes": 4774,
+      "sha256": "74e7c544841f93cb3aec05d2b54ef348966b170d814804d64c38102f8bbf6e81"
+    },
+    "splits.npz": {
+      "bytes": 2725301,
+      "sha256": "47a3ff78e47bc459f27e525c99ecc877910e0def7d3c93d871cf76bdca08ce97"
+    }
+  }
+}

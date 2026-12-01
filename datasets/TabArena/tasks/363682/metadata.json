@@ -1,0 +1,64 @@
+{
+  "task_id": 363682,
+  "status": "ready",
+  "dataset_id": 46938,
+  "dataset_name": "Is-this-a-good-customer",
+  "dataset_version": 2,
+  "task_type_id": 1,
+  "target_name": "bad_client_target",
+  "rows": 1723,
+  "features": 13,
+  "feature_names": [
+    "month",
+    "credit_amount",
+    "credit_term",
+    "age",
+    "sex",
+    "education",
+    "product_type",
+    "having_children_flg",
+    "region",
+    "income",
+    "family_status",
+    "phone_operator",
+    "is_client"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+  ],
+  "license": "CC0: Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125249/Is-this-a-good-customer.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363682",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 21772,
+      "sha256": "6f3b79be7f525157c75e181dfab733e5bdbe36c373d73030dd5dfa1649b66e84"
+    },
+    "y.parquet": {
+      "bytes": 1543,
+      "sha256": "91e3407990549ce58c14b0b5f29adec89da746a337b4b57cef97db731eea8d06"
+    },
+    "splits.npz": {
+      "bytes": 130599,
+      "sha256": "bdf21c81427874d0f9b6ebd77e835abfdb198fa6188a49c3a0acf102a9b4f10e"
+    }
+  }
+}

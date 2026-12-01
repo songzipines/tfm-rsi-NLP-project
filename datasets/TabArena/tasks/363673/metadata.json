@@ -1,0 +1,58 @@
+{
+  "task_id": 363673,
+  "status": "ready",
+  "dataset_id": 46929,
+  "dataset_name": "GiveMeSomeCredit",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "FinancialDistressNextTwoYears",
+  "rows": 150000,
+  "features": 10,
+  "feature_names": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "age",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "Public",
+  "source_url": "https://openml.org/data/v1/download/22125240/GiveMeSomeCredit.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363673",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 3314956,
+      "sha256": "3b94a3c9eee1a776f7b76ba845f0f06ed865df54f8f45ba5cb9b840864e51e87"
+    },
+    "y.parquet": {
+      "bytes": 18579,
+      "sha256": "2cca087f88e1446c4649d74ef43970a8b61d7e08eebe2316978eaadfcf523b68"
+    },
+    "splits.npz": {
+      "bytes": 13540393,
+      "sha256": "ea6c13f1ea91bd153676d14dbb1216317e61018e5d037e5fa67dab41277dc5da"
+    }
+  }
+}

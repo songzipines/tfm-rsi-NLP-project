@@ -1,0 +1,56 @@
+{
+  "task_id": 363707,
+  "status": "ready",
+  "dataset_id": 46963,
+  "dataset_name": "website_phishing",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "WebsiteType",
+  "rows": 1353,
+  "features": 9,
+  "feature_names": [
+    "SFH",
+    "popUpWidnow",
+    "SSLfinal_State",
+    "Request_URL",
+    "URL_of_Anchor",
+    "web_traffic",
+    "URL_Length",
+    "age_of_domain",
+    "having_IP_Address"
+  ],
+  "categorical_indicator": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "license": "CC BY 4.0",
+  "source_url": "https://openml.org/data/v1/download/22125274/website_phishing.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363707",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 10025,
+      "sha256": "940f48b5db760dcf14b7a84b2a0522c3b807cd6632bafdc210f0ae6a60346692"
+    },
+    "y.parquet": {
+      "bytes": 1696,
+      "sha256": "5614de2e1163c1f82159d5d358ce307b52a6f1dad56a151f8384e7a8f4bd8d6e"
+    },
+    "splits.npz": {
+      "bytes": 104348,
+      "sha256": "eb9a50dee35d7f2050f1a5eddc95071c8b14ab61c62b55f925e57e5212665bf9"
+    }
+  }
+}

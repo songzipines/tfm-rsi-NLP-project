@@ -1,0 +1,58 @@
+{
+  "task_id": 363632,
+  "status": "ready",
+  "dataset_id": 46924,
+  "dataset_name": "E-CommereShippingData",
+  "dataset_version": 1,
+  "task_type_id": 1,
+  "target_name": "ArrivedLate",
+  "rows": 10999,
+  "features": 10,
+  "feature_names": [
+    "Warehouse_block",
+    "Mode_of_Shipment",
+    "Customer_care_calls",
+    "Customer_rating",
+    "Cost_of_the_Product",
+    "Prior_purchases",
+    "Product_importance",
+    "Gender",
+    "Discount_offered",
+    "Weight_in_gms"
+  ],
+  "categorical_indicator": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+  ],
+  "license": "Public Domain",
+  "source_url": "https://openml.org/data/v1/download/22125235/E-CommereShippingData.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363632",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 85296,
+      "sha256": "4d7967dc580e22fea017663f66871513e6978fba4f69ec6f52f3a79ad77fb102"
+    },
+    "y.parquet": {
+      "bytes": 2738,
+      "sha256": "ca37b98de7d2506b8121bc46eb6ba98d97d34b7aa2e1f92534d5247aa8f49b6a"
+    },
+    "splits.npz": {
+      "bytes": 867446,
+      "sha256": "f4725cc3a529b7d014277dd4d6216573828f39ae5a86dce415a118c039886828"
+    }
+  }
+}

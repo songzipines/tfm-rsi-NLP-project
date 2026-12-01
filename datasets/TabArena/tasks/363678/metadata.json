@@ -1,0 +1,54 @@
+{
+  "task_id": 363678,
+  "status": "ready",
+  "dataset_id": 46934,
+  "dataset_name": "houses",
+  "dataset_version": 7,
+  "task_type_id": 2,
+  "target_name": "LnMedianHouseValue",
+  "rows": 20640,
+  "features": 8,
+  "feature_names": [
+    "MedianIncome",
+    "HousingMedianAge",
+    "TotalRooms",
+    "TotalBedrooms",
+    "Population",
+    "Households",
+    "Latitude",
+    "Longitude"
+  ],
+  "categorical_indicator": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "license": "Public",
+  "source_url": "https://openml.org/data/v1/download/22125245/houses.arff",
+  "split_dimensions": {
+    "repeats": 10,
+    "folds": 3,
+    "samples": 1
+  },
+  "path": "datasets/TabArena/tasks/363678",
+  "representation": "raw OpenML task dataframe; no TabZilla feature preprocessing",
+  "files": {
+    "X.parquet": {
+      "bytes": 366967,
+      "sha256": "544f3017c92b4e76f6bc7df020eab43d7c9620ba5b91859c734d8bfe03f007c8"
+    },
+    "y.parquet": {
+      "bytes": 63054,
+      "sha256": "52728b0a857942ba1ba6ea58f26761a0818ab359c28c891e1a24905a9080f8df"
+    },
+    "splits.npz": {
+      "bytes": 1678311,
+      "sha256": "f0caafded8018ddde9a36bc42df7d129b2e075a7f4c9075300acba4b64e2202a"
+    }
+  }
+}
