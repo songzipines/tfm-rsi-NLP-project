@@ -1,0 +1,120 @@
+[
+  {
+    "operations": [
+      {
+        "op": "log1p",
+        "column": "NdssC",
+        "output": "NdssC_log"
+      },
+      {
+        "op": "log1p",
+        "column": "NdsCH",
+        "output": "NdsCH_log"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "CIC0",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "clip",
+        "column": "GATS1i",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "SM1_Dz(Z)",
+        "output": "SM1_Dz_log"
+      },
+      {
+        "op": "log1p",
+        "column": "MLOGP",
+        "output": "MLOGP_log"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "GATS1i",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "clip",
+        "column": "SM1_Dz(Z)",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "MLOGP",
+        "output": "MLOGP_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "NdsCH",
+        "denominator": "NdssC",
+        "output": "NdsCH_NdssC_ratio"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "GATS1i",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "ratio",
+        "numerator": "CIC0",
+        "denominator": "SM1_Dz(Z)",
+        "output": "CIC0_per_SM1Dz"
+      },
+      {
+        "op": "log1p",
+        "column": "NdssC",
+        "output": "NdssC_log1p"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "log1p",
+        "column": "CIC0",
+        "output": "CIC0_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "NdssC",
+        "denominator": "SM1_Dz(Z)",
+        "output": "NdssC_per_SM1"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "log1p",
+        "column": "SM1_Dz(Z)",
+        "output": "SM1_Dz(Z)_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "NdssC",
+        "denominator": "NdsCH",
+        "output": "NdssC_over_NdsCH"
+      }
+    ]
+  }
+]

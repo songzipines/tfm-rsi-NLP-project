@@ -1,0 +1,24 @@
+Model: Z.ai GLM-5.3
+Model ID: z-ai/glm-5.3
+Platform: OpenRouter
+Access method: API
+Run dates (UTC+8): 2026-12-08
+
+Generation settings:
+- Maximum output tokens: 800
+- Reasoning effort: low
+- Response format: JSON object
+- Temperature: provider default
+- Top-p: provider default
+- Independent requests with no conversation history
+
+Experiment settings:
+- Method: free search
+- Tasks: 363621, 363685, 363698
+- Seeds: 42, 2026
+- Attempts per task and seed: 6
+- Total attempts: 36
+- Total API cost: USD 0.016553
+
+Reasoning could not be disabled for GLM-5.3.
+The lowest supported reasoning effort was used.

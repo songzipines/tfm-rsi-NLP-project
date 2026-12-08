@@ -1,0 +1,72 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "free",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363671",
+    "dataset": "Fitness_Club",
+    "task_type": "binary",
+    "classes": [
+      "No",
+      "Yes"
+    ],
+    "seed": 2026,
+    "phase": "test",
+    "features": 6,
+    "fit_rows": 1000,
+    "query_rows": 500,
+    "fit_rows_sha256": "0ff8fdc05a9fb715c5966b878371c6914757113cbe2f0e8b6514d5682524053a",
+    "query_rows_sha256": "a430d65aaa35ceb754e4a05b14640f8dcc9332ecb20196f9398b1771a14723c9"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 2026,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [
+    {
+      "op": "impute",
+      "column": "weight"
+    },
+    {
+      "op": "ratio",
+      "numerator": "months_as_member",
+      "denominator": "days_before",
+      "output": "member_days_ratio"
+    }
+  ],
+  "search": {
+    "sha256": "31802df57094c15a7729464d369c88b80e130f4c703847a2c21fed47e79cd5fb",
+    "round": 4,
+    "validation": {
+      "metric": "roc_auc",
+      "value": 0.8197619047619048,
+      "loss": 0.1802380952380952,
+      "accuracy": 0.76,
+      "log_loss": 0.4602142597547626
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    },
+    "api_calls": 6
+  },
+  "scores": {
+    "metric": "roc_auc",
+    "value": 0.8090970961887478,
+    "loss": 0.1909029038112522,
+    "accuracy": 0.778,
+    "log_loss": 0.4800112260286603
+  },
+  "seconds": 7.8858183000047575
+}

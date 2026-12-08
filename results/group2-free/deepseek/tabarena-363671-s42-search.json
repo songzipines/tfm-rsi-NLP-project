@@ -1,0 +1,394 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363671",
+      "dataset": "Fitness_Club",
+      "task_type": "binary",
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "seed": 42,
+      "phase": "validation",
+      "features": 6,
+      "fit_rows": 800,
+      "query_rows": 200,
+      "fit_rows_sha256": "aa6a7370e376c1ff265d0c481c90dcd8dae49193573e21e8297bc9d3bcc59ce2",
+      "query_rows_sha256": "7eb515e5c908201f2938e88a1c9e49b00a4de59a7efb4ac8d4ca79c479e7e786"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 42,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "roc_auc",
+      "value": 0.8682142857142857,
+      "loss": 0.13178571428571428,
+      "accuracy": 0.825,
+      "log_loss": 0.41153758504933186
+    },
+    "seconds": 4.027531400002772
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 53,
+        "total_tokens": 468,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 415
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "weight"
+          },
+          {
+            "op": "ratio",
+            "numerator": "months_as_member",
+            "denominator": "days_before",
+            "output": "months_per_day"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "weight"
+        },
+        {
+          "op": "ratio",
+          "numerator": "months_as_member",
+          "denominator": "days_before",
+          "output": "months_per_day"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.8688095238095238,
+        "loss": 0.1311904761904762,
+        "accuracy": 0.83,
+        "log_loss": 0.40955712864037563
+      },
+      "seconds": 5.373843500005023
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 55,
+        "total_tokens": 470,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "weight"
+          },
+          {
+            "op": "ratio",
+            "numerator": "days_before",
+            "denominator": "months_as_member",
+            "output": "days_before_per_month"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "weight"
+        },
+        {
+          "op": "ratio",
+          "numerator": "days_before",
+          "denominator": "months_as_member",
+          "output": "days_before_per_month"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.8679761904761905,
+        "loss": 0.13202380952380954,
+        "accuracy": 0.835,
+        "log_loss": 0.41023383005890707
+      },
+      "seconds": 5.047857400000794
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 37,
+        "total_tokens": 452,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "weight"
+          },
+          {
+            "op": "log1p",
+            "column": "months_as_member",
+            "output": "months_as_member_log"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "weight"
+        },
+        {
+          "op": "log1p",
+          "column": "months_as_member",
+          "output": "months_as_member_log"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.8686904761904761,
+        "loss": 0.13130952380952388,
+        "accuracy": 0.83,
+        "log_loss": 0.408908651232826
+      },
+      "seconds": 5.125567499999306
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 51,
+        "total_tokens": 466,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "weight"
+          },
+          {
+            "op": "ratio",
+            "numerator": "weight",
+            "denominator": "months_as_member",
+            "output": "weight_per_month"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "weight"
+        },
+        {
+          "op": "ratio",
+          "numerator": "weight",
+          "denominator": "months_as_member",
+          "output": "weight_per_month"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.8686904761904761,
+        "loss": 0.13130952380952388,
+        "accuracy": 0.825,
+        "log_loss": 0.4099709846427324
+      },
+      "seconds": 5.1598484000060125
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 78,
+        "total_tokens": 493,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "weight"
+          },
+          {
+            "op": "clip",
+            "column": "weight",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "months_as_member",
+            "denominator": "days_before",
+            "output": "months_per_day"
+          },
+          {
+            "op": "log1p",
+            "column": "weight",
+            "output": "log_weight"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "weight"
+        },
+        {
+          "op": "clip",
+          "column": "weight",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "months_as_member",
+          "denominator": "days_before",
+          "output": "months_per_day"
+        },
+        {
+          "op": "log1p",
+          "column": "weight",
+          "output": "log_weight"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.8683333333333333,
+        "loss": 0.1316666666666667,
+        "accuracy": 0.83,
+        "log_loss": 0.4088472066842681
+      },
+      "seconds": 5.107975799997803
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 83,
+        "total_tokens": 498,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "weight"
+          },
+          {
+            "op": "clip",
+            "column": "weight",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "months_as_member",
+            "denominator": "days_before",
+            "output": "months_per_day_before"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "weight"
+        },
+        {
+          "op": "clip",
+          "column": "weight",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "months_as_member",
+          "denominator": "days_before",
+          "output": "months_per_day_before"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.8685714285714285,
+        "loss": 0.13142857142857145,
+        "accuracy": 0.83,
+        "log_loss": 0.40937212496784964
+      },
+      "seconds": 5.27861120000307
+    }
+  ],
+  "complete": true
+}

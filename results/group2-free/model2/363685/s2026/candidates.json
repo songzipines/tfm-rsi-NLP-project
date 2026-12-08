@@ -1,0 +1,128 @@
+[
+  {
+    "operations": [
+      {
+        "op": "ratio",
+        "numerator": "SystolicBP",
+        "denominator": "DiastolicBP",
+        "output": "BP_ratio"
+      },
+      {
+        "op": "clip",
+        "column": "BS",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "Age",
+        "output": "Age_log"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "HeartRate",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "ratio",
+        "numerator": "SystolicBP",
+        "denominator": "DiastolicBP",
+        "output": "BP_ratio"
+      },
+      {
+        "op": "log1p",
+        "column": "BS",
+        "output": "BS_log1p"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "HeartRate",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "clip",
+        "column": "BS",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "ratio",
+        "numerator": "SystolicBP",
+        "denominator": "DiastolicBP",
+        "output": "pulse_pressure_ratio"
+      },
+      {
+        "op": "log1p",
+        "column": "Age",
+        "output": "age_log"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "HeartRate",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "clip",
+        "column": "Age",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "ratio",
+        "numerator": "SystolicBP",
+        "denominator": "DiastolicBP",
+        "output": "bp_ratio"
+      },
+      {
+        "op": "ratio",
+        "numerator": "HeartRate",
+        "denominator": "BS",
+        "output": "hr_bs_ratio"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "HeartRate",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "clip",
+        "column": "BS",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "ratio",
+        "numerator": "SystolicBP",
+        "denominator": "DiastolicBP",
+        "output": "pulse_pressure_ratio"
+      },
+      {
+        "op": "ratio",
+        "numerator": "Age",
+        "denominator": "HeartRate",
+        "output": "age_heart_ratio"
+      }
+    ]
+  },
+  null
+]

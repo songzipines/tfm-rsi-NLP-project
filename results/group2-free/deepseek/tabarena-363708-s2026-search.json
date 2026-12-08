@@ -1,0 +1,359 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363708",
+      "dataset": "wine_quality",
+      "task_type": "regression",
+      "classes": [],
+      "seed": 2026,
+      "phase": "validation",
+      "features": 12,
+      "fit_rows": 3464,
+      "query_rows": 867,
+      "fit_rows_sha256": "beb7965e94c83fb82fdb13621b38ac65b91a903f2b330153b5798f8a278675c5",
+      "query_rows_sha256": "68ca8c34d125c0e8ff43c461c03abff24e9ce7cf5428aa559d77793cf26a0a9b"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+      "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 2026,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "rmse",
+      "value": 0.5954789392736896,
+      "loss": 0.5954789392736896,
+      "mae": 0.41843282530189524
+    },
+    "seconds": 36.779906600000686
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 80,
+        "total_tokens": 657,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 449
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_total_sulfur_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "alcohol",
+            "denominator": "density",
+            "output": "alcohol_density_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_total_sulfur_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "alcohol",
+          "denominator": "density",
+          "output": "alcohol_density_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.5966722097858613,
+        "loss": 0.5966722097858613,
+        "mae": 0.4217264476256937
+      },
+      "seconds": 37.283560099996976
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 46,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_total_sulfur_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_total_sulfur_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.5961729193607457,
+        "loss": 0.5961729193607457,
+        "mae": 0.4198235343484318
+      },
+      "seconds": 38.01226440000028
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 80,
+        "total_tokens": 657,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_total_sulfur_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "alcohol",
+            "denominator": "density",
+            "output": "alcohol_density_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_total_sulfur_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "alcohol",
+          "denominator": "density",
+          "output": "alcohol_density_ratio"
+        }
+      ],
+      "status": "duplicate",
+      "duplicate_of": 1,
+      "scores": {
+        "metric": "rmse",
+        "value": 0.5966722097858613,
+        "loss": 0.5966722097858613,
+        "mae": 0.4217264476256937
+      },
+      "seconds": 1.1982862000004388
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 73,
+        "total_tokens": 650,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_total_sulfur_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "residual_sugar",
+            "output": "log_residual_sugar"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_total_sulfur_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "residual_sugar",
+          "output": "log_residual_sugar"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.5964611179842583,
+        "loss": 0.5964611179842583,
+        "mae": 0.4223080258880932
+      },
+      "seconds": 44.34999790000438
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 74,
+        "total_tokens": 651,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "residual_sugar",
+            "output": "log_residual_sugar"
+          },
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_total_so2_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "residual_sugar",
+          "output": "log_residual_sugar"
+        },
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_total_so2_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.5963518343327787,
+        "loss": 0.5963518343327787,
+        "mae": 0.4211699715122632
+      },
+      "seconds": 37.953955800003314
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 62,
+        "total_tokens": 639,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "total_sulfur_dioxide",
+            "output": "log_total_sulfur_dioxide"
+          },
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_so2_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "total_sulfur_dioxide",
+          "output": "log_total_sulfur_dioxide"
+        },
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_so2_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.596573975455062,
+        "loss": 0.596573975455062,
+        "mae": 0.4216541182486106
+      },
+      "seconds": 37.0141816999967
+    }
+  ],
+  "complete": true
+}

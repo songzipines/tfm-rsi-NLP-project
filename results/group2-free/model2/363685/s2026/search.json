@@ -1,0 +1,376 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363685",
+      "dataset": "maternal_health_risk",
+      "task_type": "multiclass",
+      "classes": [
+        "high risk",
+        "low risk",
+        "mid risk"
+      ],
+      "seed": 2026,
+      "phase": "validation",
+      "features": 6,
+      "fit_rows": 540,
+      "query_rows": 136,
+      "fit_rows_sha256": "329baa0a5810729a97109f6e13adc4fba7f9db5b6db034fa018c3a93982d3d7e",
+      "query_rows_sha256": "eedc57009cef9ca5fdea67c5862852bc770249644b1208936c8fa4208ba4cff4"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 2026,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "offline",
+      "sha256": "3cb667efc4e0bec639a2a5b34fab37ea376ab573feec12e1d72b82780a423764"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "log_loss",
+      "value": 0.4935362155013691,
+      "loss": 0.4935362155013691,
+      "accuracy": 0.8014705882352942,
+      "log_loss": 0.4935362155013691
+    },
+    "seconds": 4.901474099999177
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "BP_ratio"
+          },
+          {
+            "op": "clip",
+            "column": "BS",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "Age",
+            "output": "Age_log"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "BP_ratio"
+        },
+        {
+          "op": "clip",
+          "column": "BS",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "Age",
+          "output": "Age_log"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5147432514972436,
+        "loss": 0.5147432514972436,
+        "accuracy": 0.7867647058823529,
+        "log_loss": 0.5147432514972436
+      },
+      "seconds": 5.471915100002661
+    },
+    {
+      "round": 2,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "HeartRate",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "BP_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "BS",
+            "output": "BS_log1p"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "HeartRate",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "BP_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "BS",
+          "output": "BS_log1p"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5124451275958459,
+        "loss": 0.5124451275958459,
+        "accuracy": 0.7794117647058824,
+        "log_loss": 0.5124451275958459
+      },
+      "seconds": 5.217550200002734
+    },
+    {
+      "round": 3,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "HeartRate",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "clip",
+            "column": "BS",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "pulse_pressure_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "Age",
+            "output": "age_log"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "HeartRate",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "clip",
+          "column": "BS",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "pulse_pressure_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "Age",
+          "output": "age_log"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5153304820998246,
+        "loss": 0.5153304820998246,
+        "accuracy": 0.7867647058823529,
+        "log_loss": 0.5153304820998246
+      },
+      "seconds": 5.062030200002482
+    },
+    {
+      "round": 4,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "HeartRate",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "clip",
+            "column": "Age",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "bp_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "HeartRate",
+            "denominator": "BS",
+            "output": "hr_bs_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "HeartRate",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "clip",
+          "column": "Age",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "bp_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "HeartRate",
+          "denominator": "BS",
+          "output": "hr_bs_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5192333322870697,
+        "loss": 0.5192333322870697,
+        "accuracy": 0.8161764705882353,
+        "log_loss": 0.5192333322870697
+      },
+      "seconds": 4.96321639999951
+    },
+    {
+      "round": 5,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "HeartRate",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "clip",
+            "column": "BS",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "pulse_pressure_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Age",
+            "denominator": "HeartRate",
+            "output": "age_heart_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "HeartRate",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "clip",
+          "column": "BS",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "pulse_pressure_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "Age",
+          "denominator": "HeartRate",
+          "output": "age_heart_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5215512758139802,
+        "loss": 0.5215512758139802,
+        "accuracy": 0.7867647058823529,
+        "log_loss": 0.5215512758139802
+      },
+      "seconds": 4.860401899997669
+    },
+    {
+      "round": 6,
+      "api_calls": 0,
+      "candidate": null,
+      "status": "invalid",
+      "error": "Expected a JSON object",
+      "seconds": 1.189999602502212e-05
+    }
+  ],
+  "complete": true
+}

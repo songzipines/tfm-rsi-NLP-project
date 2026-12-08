@@ -1,0 +1,130 @@
+[
+  {
+    "operations": [
+      {
+        "op": "log1p",
+        "column": "NdssC",
+        "output": "NdssC_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "GATS1i",
+        "denominator": "MLOGP",
+        "output": "GATS1i_per_MLOGP"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "CIC0",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "clip",
+        "column": "GATS1i",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "MLOGP",
+        "output": "MLOGP_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "CIC0",
+        "denominator": "SM1_Dz(Z)",
+        "output": "CIC0_over_SM1"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "GATS1i",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "CIC0",
+        "output": "CIC0_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "MLOGP",
+        "denominator": "SM1_Dz(Z)",
+        "output": "MLOGP_per_SM1"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "log1p",
+        "column": "MLOGP",
+        "output": "MLOGP_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "SM1_Dz(Z)",
+        "denominator": "CIC0",
+        "output": "SM1_Dz_per_CIC0"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "GATS1i",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "clip",
+        "column": "SM1_Dz(Z)",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "MLOGP",
+        "output": "MLOGP_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "SM1_Dz(Z)",
+        "denominator": "GATS1i",
+        "output": "SM_over_GATS"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "impute",
+        "column": "CIC0"
+      },
+      {
+        "op": "impute",
+        "column": "MLOGP"
+      },
+      {
+        "op": "log1p",
+        "column": "MLOGP",
+        "output": "MLOGP_log"
+      },
+      {
+        "op": "ratio",
+        "numerator": "CIC0",
+        "denominator": "GATS1i",
+        "output": "CIC0_GATS1i_ratio"
+      }
+    ]
+  }
+]

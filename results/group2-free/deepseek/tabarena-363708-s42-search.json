@@ -1,0 +1,417 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363708",
+      "dataset": "wine_quality",
+      "task_type": "regression",
+      "classes": [],
+      "seed": 42,
+      "phase": "validation",
+      "features": 12,
+      "fit_rows": 3464,
+      "query_rows": 867,
+      "fit_rows_sha256": "cb5c438dbe0b3824eb6d63d78b1efb007613bb2c62b3bc93308fb429704a1327",
+      "query_rows_sha256": "1a25bd325eeacab9d7f09b912d06b4e8c0d3a88742e3bb29e774502df5fe373e"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+      "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 42,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "rmse",
+      "value": 0.6405727370564581,
+      "loss": 0.6405727370564581,
+      "mae": 0.43864172855188005
+    },
+    "seconds": 37.9566072000016
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 73,
+        "total_tokens": 650,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 577
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_so2_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "residual_sugar",
+            "output": "residual_sugar_log"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_so2_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "residual_sugar",
+          "output": "residual_sugar_log"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.6410193340238759,
+        "loss": 0.6410193340238759,
+        "mae": 0.44113782312905775
+      },
+      "seconds": 37.055780499998946
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 106,
+        "total_tokens": 683,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "residual_sugar",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "total_sulfur_dioxide",
+            "output": "log_total_sulfur_dioxide"
+          },
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_total_sulfur_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "residual_sugar",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "total_sulfur_dioxide",
+          "output": "log_total_sulfur_dioxide"
+        },
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_total_sulfur_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.6405244311569681,
+        "loss": 0.6405244311569681,
+        "mae": 0.4404107152109465
+      },
+      "seconds": 36.47184990000096
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 106,
+        "total_tokens": 683,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "residual_sugar",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "total_sulfur_dioxide",
+            "output": "log_total_sulfur_dioxide"
+          },
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_total_sulfur_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "residual_sugar",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "total_sulfur_dioxide",
+          "output": "log_total_sulfur_dioxide"
+        },
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_total_sulfur_ratio"
+        }
+      ],
+      "status": "duplicate",
+      "duplicate_of": 2,
+      "scores": {
+        "metric": "rmse",
+        "value": 0.6405244311569681,
+        "loss": 0.6405244311569681,
+        "mae": 0.4404107152109465
+      },
+      "seconds": 1.0057535000014468
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 59,
+        "total_tokens": 636,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_sulfur_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "residual_sugar",
+            "output": "log_residual_sugar"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_sulfur_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "residual_sugar",
+          "output": "log_residual_sugar"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.6410193340238759,
+        "loss": 0.6410193340238759,
+        "mae": 0.44113782312905775
+      },
+      "seconds": 36.952734799997415
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 80,
+        "total_tokens": 657,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_so2_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "alcohol",
+            "denominator": "density",
+            "output": "alcohol_density_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_so2_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "alcohol",
+          "denominator": "density",
+          "output": "alcohol_density_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.638852551262704,
+        "loss": 0.638852551262704,
+        "mae": 0.43969975100806563
+      },
+      "seconds": 37.6384984000033
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 577,
+        "completion_tokens": 143,
+        "total_tokens": 720,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 193
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "residual_sugar",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "clip",
+            "column": "total_sulfur_dioxide",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "free_sulfur_dioxide",
+            "denominator": "total_sulfur_dioxide",
+            "output": "free_so2_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "alcohol",
+            "denominator": "density",
+            "output": "alcohol_density_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "residual_sugar",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "clip",
+          "column": "total_sulfur_dioxide",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "free_sulfur_dioxide",
+          "denominator": "total_sulfur_dioxide",
+          "output": "free_so2_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "alcohol",
+          "denominator": "density",
+          "output": "alcohol_density_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.6399628209454657,
+        "loss": 0.6399628209454657,
+        "mae": 0.44065442354758855
+      },
+      "seconds": 36.89376239999547
+    }
+  ],
+  "complete": true
+}

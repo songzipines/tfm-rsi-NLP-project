@@ -1,0 +1,386 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363621",
+      "dataset": "blood-transfusion-service-center",
+      "task_type": "binary",
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "seed": 42,
+      "phase": "validation",
+      "features": 4,
+      "fit_rows": 398,
+      "query_rows": 100,
+      "fit_rows_sha256": "b9c3c2f366db6cff319c47d995f0a8d885fae855d5367bf818ce915298c23a5a",
+      "query_rows_sha256": "fbecf1106681f2cab7cf7eeec75bc9af77397fefeb3791569911758ee9d6908e"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 42,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "roc_auc",
+      "value": 0.7266995614035088,
+      "loss": 0.2733004385964912,
+      "accuracy": 0.79,
+      "log_loss": 0.48457682044257955
+    },
+    "seconds": 1.8381389999995008
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 80,
+        "total_tokens": 452,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 372
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "donation_rate"
+          },
+          {
+            "op": "ratio",
+            "numerator": "NumberOfDonations",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "donation_frequency"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "TotalBloodDonated",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "donation_rate"
+        },
+        {
+          "op": "ratio",
+          "numerator": "NumberOfDonations",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "donation_frequency"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7415021929824561,
+        "loss": 0.2584978070175439,
+        "accuracy": 0.77,
+        "log_loss": 0.4855036196854521
+      },
+      "seconds": 2.652569500001846
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 77,
+        "total_tokens": 449,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 244
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "NumberOfDonations",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "DonationFrequency"
+          },
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "NumberOfDonations",
+            "output": "BloodPerDonation"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "NumberOfDonations",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "DonationFrequency"
+        },
+        {
+          "op": "ratio",
+          "numerator": "TotalBloodDonated",
+          "denominator": "NumberOfDonations",
+          "output": "BloodPerDonation"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.734375,
+        "loss": 0.265625,
+        "accuracy": 0.77,
+        "log_loss": 0.4850921369534183
+      },
+      "seconds": 3.148134299997764
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 79,
+        "total_tokens": 451,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 244
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "NumberOfDonations",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "donation_rate"
+          },
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "MonthsSinceLastDonation",
+            "output": "blood_per_month"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "NumberOfDonations",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "donation_rate"
+        },
+        {
+          "op": "ratio",
+          "numerator": "TotalBloodDonated",
+          "denominator": "MonthsSinceLastDonation",
+          "output": "blood_per_month"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7299890350877193,
+        "loss": 0.2700109649122807,
+        "accuracy": 0.78,
+        "log_loss": 0.48567338959805395
+      },
+      "seconds": 2.7290455999973346
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 80,
+        "total_tokens": 452,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 244
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "NumberOfDonations",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "DonationFrequency"
+          },
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "MonthsSinceLastDonation",
+            "output": "BloodPerRecency"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "NumberOfDonations",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "DonationFrequency"
+        },
+        {
+          "op": "ratio",
+          "numerator": "TotalBloodDonated",
+          "denominator": "MonthsSinceLastDonation",
+          "output": "BloodPerRecency"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7299890350877193,
+        "loss": 0.2700109649122807,
+        "accuracy": 0.78,
+        "log_loss": 0.48567338959805395
+      },
+      "seconds": 3.238505699999223
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 79,
+        "total_tokens": 451,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 244
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "DonationRate"
+          },
+          {
+            "op": "ratio",
+            "numerator": "NumberOfDonations",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "DonationFrequency"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "TotalBloodDonated",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "DonationRate"
+        },
+        {
+          "op": "ratio",
+          "numerator": "NumberOfDonations",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "DonationFrequency"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7415021929824561,
+        "loss": 0.2584978070175439,
+        "accuracy": 0.77,
+        "log_loss": 0.4855036196854521
+      },
+      "seconds": 3.0722748000043794
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 78,
+        "total_tokens": 450,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 244
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "NumberOfDonations",
+            "output": "blood_per_donation"
+          },
+          {
+            "op": "ratio",
+            "numerator": "MonthsSinceFirstDonation",
+            "denominator": "NumberOfDonations",
+            "output": "months_per_donation"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "TotalBloodDonated",
+          "denominator": "NumberOfDonations",
+          "output": "blood_per_donation"
+        },
+        {
+          "op": "ratio",
+          "numerator": "MonthsSinceFirstDonation",
+          "denominator": "NumberOfDonations",
+          "output": "months_per_donation"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7305372807017543,
+        "loss": 0.2694627192982457,
+        "accuracy": 0.79,
+        "log_loss": 0.48422372959179216
+      },
+      "seconds": 3.0730552000022726
+    }
+  ],
+  "complete": true
+}
