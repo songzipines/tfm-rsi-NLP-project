@@ -26,7 +26,7 @@ def verify_files(paths):
             raise ValueError(f"Data checksum mismatch: {relative}")
 
 
-def load_tabarena(task="363612", repeat=0, fold=0, sample=0):
+def load_tabarena(task="363612", repeat=0, fold=0, sample=0, *, partitions=("train", "test")):
     if not str(task).isdigit():
         raise ValueError("TabArena task must be a numeric task ID")
     directory = ROOT / "datasets" / "TabArena" / "tasks" / str(task)
@@ -38,24 +38,24 @@ def load_tabarena(task="363612", repeat=0, fold=0, sample=0):
     y = pd.read_parquet(directory / "y.parquet")["target"]
     prefix = f"r{repeat}_f{fold}_s{sample}"
     with np.load(directory / "splits.npz", allow_pickle=False) as splits:
-        train_indices = splits[prefix + "_train"]
-        test_indices = splits[prefix + "_test"]
-    return metadata, {
-        "train": (X.iloc[train_indices], y.iloc[train_indices]),
-        "test": (X.iloc[test_indices], y.iloc[test_indices]),
-    }
+        selected = {}
+        for part in partitions:
+            indices = splits[f"{prefix}_{part}"]
+            selected[part] = (X.iloc[indices], y.iloc[indices])
+    return metadata, selected
 
 
-def load_talent(name="cpu_act"):
+def load_talent(name="cpu_act", *, partitions=("train", "val", "test")):
     base = ROOT / "datasets" / "TALENT" / "dataset-250115" / "data"
     directory = (base / name).resolve()
     if directory.parent != base or not directory.is_dir():
         raise ValueError("Select a dataset name inside the TALENT data directory")
     # Verify every array before allowing pickle for known upstream object arrays.
-    verify_files([directory / "info.json"] + sorted(directory.glob("*.npy")))
+    paths = [directory / f"{kind}_{part}.npy" for part in partitions for kind in ("N", "C", "y")]
+    verify_files([directory / "info.json"] + [path for path in paths if path.is_file()])
     metadata = json.loads((directory / "info.json").read_text(encoding="utf-8"))
     result = {}
-    for split in ("train", "val", "test"):
+    for split in partitions:
         arrays = {}
         for prefix in ("N", "C", "y"):
             path = directory / f"{prefix}_{split}.npy"

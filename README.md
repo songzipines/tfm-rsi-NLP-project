@@ -1,12 +1,12 @@
 # TFM RSI NLP Project
 
-三人合作的 NLP 课程作业。项目计划参考 TabFM-Auto 的思路，让 LLM 提出表格预测 pipeline 的修改，并探索通过 RSI 迭代改进 TFM 的预测效果。目前只准备数据，尚未实现优化程序或运行模型实验。
+三人合作的 NLP 课程作业。项目参考 TabFM-Auto，以固定的 TabICLv2 比较 LLM 自由组织、按模板组织和按验证反馈修改表格预测 pipeline 的效果。
 
 这是独立的课程项目，与已有 TFM-Harness 研究项目分开维护。
 
 ## 获取完整数据
 
-**以下两套数据的实际文件和官方划分均保存在本仓库中，使用普通 Git 管理。没有 Git LFS 指针，也不需要另外下载 OpenML 缓存、模型权重或原始数据包。**
+**两套数据的实际文件和官方划分均保存在本仓库中，使用普通 Git 管理。数据校验无需模型权重。运行实验时，脚本使用外部缓存或已有的 TabICLv2 权重。**
 
 ```powershell
 git clone https://github.com/songzipines/tfm-rsi-NLP-project.git
@@ -63,7 +63,7 @@ python scripts/read_example.py --benchmark talent --dataset credit-g
 
 `X.parquet` 是特征表，`y.parquet` 的 `target` 列是标签。`splits.npz` 中的键形如 `r0_f0_s0_train`、`r0_f0_s0_test`，其中 r/f/s 分别表示 repeat/fold/sample。索引从 0 开始，是行位置，必须使用 `iloc` 选择样本。
 
-本仓库保留全部官方划分。示例读取第 0 次重复、第 0 折；正式作业使用哪些重复和折数，后续再确定。若优化 pipeline 需要验证集，应在官方训练部分内划出，最终测试部分只用于最终评分。
+本仓库保留全部官方划分。课程入口使用 `r0_f0_s0`，仅在官方训练集内划分拟合与验证数据。官方测试部分用于最终评分。
 
 ### TALENT 日期版
 
@@ -71,6 +71,30 @@ python scripts/read_example.py --benchmark talent --dataset credit-g
 
 部分官方类别和标签数组是 object dtype，需要 `allow_pickle=True`。读取示例先核对仓库记录的哈希，再加载这些已知数据；不要用该方式直接加载未知来源的 NPY 文件。少数标签形状为 `(n, 1)`，示例会显式压成一维。
 
-## 当前边界
+## 课程实验协议
 
-目前只有数据准备和读取入口。LLM 优化器、TFM 接入、RSI 更新规则、实验预算、组员分工与最终评测名单尚未实现或确定。后续 pipeline 的选择和修改应使用训练 / 验证结果，保留测试集用于最终评测。
+配置在 `configs/experiment.json`。TabArena 使用官方划分 `r0_f0_s0`，在训练部分做 80/20 的内部划分，分类任务按标签分层。TALENT 入口直接读取官方 `train`、`val` 和 `test`。所有组使用同一组种子 `42` 和 `2026`。主实验任务是 `tabarena.priority` 和 `tabarena.additional` 的共 9 个任务，`tabarena.pilot` 用于开发试跑。
+
+| 组别 | 方法 | 候选输入 |
+|---|---|---|
+| 1 | `baseline` | 原始表直通，最终评分时使用完整开发数据 |
+| 2 | `free` | `{"operations": [...]}`，LLM 自由安排处理顺序 |
+| 3 | `structured` | `{"cleaning": [...], "features": [...]}`，先清洗、再构造特征 |
+| 4 | `rsi` | 同第 3 组。第二轮起提供最佳方案与上一轮总体验证结果 |
+
+三组搜索各 6 轮，每轮一个候选，清洗与特征构造各允许 0–2 个操作。两个列表都可留空。`impute` 按训练中位数或众数填补，`clip` 使用训练分位数截尾，`log1p` 新增带符号的对数特征，`ratio` 新增安全比值特征。候选只能使用这些 JSON 操作。无效或重复的提案消耗轮次，重复方案复用评分。默认方案参与验证择优，同分时保留较早方案。第 4 组可通过 `--first-from` 使用同任务同种子的第 3 组首个提案，仍按 6 轮记录。
+
+二分类使用 ROC-AUC，多分类使用 log-loss，回归使用 RMSE。搜索以 `1 − ROC-AUC`、log-loss 或 RMSE 最小为准。测试入口读取完成的搜索记录，先锁定获胜方案，再用完整官方训练集（TALENT 为 `train + val`）重新计算转换参数并建立 TabICL 上下文。测试标签仅交给评分函数。
+
+## 本地入口
+
+本地验收使用 Python 3.12。安装 `requirements-experiment.txt` 前可以先在自己的环境中装好所需的 PyTorch 2.9.1 CPU 或 CUDA 版本。
+
+```powershell
+python -m pip install -r requirements-experiment.txt
+python -m rsi_experiment prepare --task 363626 --seed 42
+python -m rsi_experiment search --help
+python -m rsi_experiment evaluate --help
+```
+
+`prepare` 打印开发划分的行数和哈希，无需模型。`search` 默认用环境变量 `DEEPSEEK_API_KEY` 调用 DeepSeek Flash，也可读取 `--candidates` 指定的 6 个离线提案做调试。搜索记录存入 `--out` 指定的 JSON，中断后使用相同参数从记录继续。`evaluate` 对默认组可直接评分，对搜索组需要 `--from-search`。默认设备为 CPU，可用 `--device cuda` 选择已经可用的 CUDA 环境。可用 `--weights-dir` 复用现成的两个 v2 权重，否则按配置中的固定修订版从 Hugging Face 读取。
