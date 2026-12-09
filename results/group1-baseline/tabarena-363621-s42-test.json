@@ -1,0 +1,46 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "baseline",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363621",
+    "dataset": "blood-transfusion-service-center",
+    "task_type": "binary",
+    "classes": [
+      "No",
+      "Yes"
+    ],
+    "seed": 42,
+    "phase": "test",
+    "features": 4,
+    "fit_rows": 498,
+    "query_rows": 250,
+    "fit_rows_sha256": "a58cefba4aeec616c1483136e472e4a5af9001cae7ff25d8178bb62f5b4e03c9",
+    "query_rows_sha256": "c232819371f0cc4c75a7f84692d207d411d038dee22e3ec0637c5f55fb6ce302"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 42,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [],
+  "search": null,
+  "scores": {
+    "metric": "roc_auc",
+    "value": 0.7442105263157895,
+    "loss": 0.25578947368421046,
+    "accuracy": 0.792,
+    "log_loss": 0.48042794726274596
+  },
+  "seconds": 3.9730729000000338
+}

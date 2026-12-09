@@ -1,0 +1,47 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "baseline",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363704",
+    "dataset": "students_dropout_and_academic_success",
+    "task_type": "multiclass",
+    "classes": [
+      "Dropout",
+      "Enrolled",
+      "Graduate"
+    ],
+    "seed": 2026,
+    "phase": "test",
+    "features": 36,
+    "fit_rows": 2949,
+    "query_rows": 1475,
+    "fit_rows_sha256": "d5706d9fb4a9b84665a67b87db3b279faa4b63ae4504e9815c46324d16663897",
+    "query_rows_sha256": "37cee10307467f8b55447cbacfa6f56312ce9d7484cd6ec07c938af9f5fb4111"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 2026,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [],
+  "search": null,
+  "scores": {
+    "metric": "log_loss",
+    "value": 0.5535412316297956,
+    "loss": 0.5535412316297956,
+    "accuracy": 0.7742372881355932,
+    "log_loss": 0.5535412316297956
+  },
+  "seconds": 76.67785719999995
+}
