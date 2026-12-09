@@ -1,0 +1,42 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "baseline",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363615",
+    "dataset": "Another-Dataset-on-used-Fiat-500",
+    "task_type": "regression",
+    "classes": [],
+    "seed": 42,
+    "phase": "test",
+    "features": 7,
+    "fit_rows": 1025,
+    "query_rows": 513,
+    "fit_rows_sha256": "1a1f935b7b0eda367698e2fb85d6395955d224b1d46b3c0da24d32614a068e50",
+    "query_rows_sha256": "50196c59ed422d9aa03604ea3858aa50e18351033420b23186a186f45b4a9f45"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+    "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 42,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [],
+  "search": null,
+  "scores": {
+    "metric": "rmse",
+    "value": 684.225787461275,
+    "loss": 684.225787461275,
+    "mae": 496.5574520475451
+  },
+  "seconds": 11.090584299999932
+}

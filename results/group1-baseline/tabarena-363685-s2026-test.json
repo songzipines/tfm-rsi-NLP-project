@@ -1,0 +1,47 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "baseline",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363685",
+    "dataset": "maternal_health_risk",
+    "task_type": "multiclass",
+    "classes": [
+      "high risk",
+      "low risk",
+      "mid risk"
+    ],
+    "seed": 2026,
+    "phase": "test",
+    "features": 6,
+    "fit_rows": 676,
+    "query_rows": 338,
+    "fit_rows_sha256": "4cfe7880d97160cbdd545dd37541e02b5fba07fbc07d9b15d8d7b1332e9d019d",
+    "query_rows_sha256": "b950ce7940409f384d85ee28cfe291a7dcadad0fd00d41a2ecbf969c87604529"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 2026,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [],
+  "search": null,
+  "scores": {
+    "metric": "log_loss",
+    "value": 0.3553540504296581,
+    "loss": 0.3553540504296581,
+    "accuracy": 0.8905325443786982,
+    "log_loss": 0.3553540504296581
+  },
+  "seconds": 7.5715318000000025
+}
