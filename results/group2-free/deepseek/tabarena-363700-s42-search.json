@@ -1,0 +1,368 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363700",
+      "dataset": "seismic-bumps",
+      "task_type": "binary",
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "seed": 42,
+      "phase": "validation",
+      "features": 15,
+      "fit_rows": 1377,
+      "query_rows": 345,
+      "fit_rows_sha256": "07f398914cb9917f28979ac27f97bab084d111148a466fc7b1fcb9e271af7b13",
+      "query_rows_sha256": "67e8c02fe5e6ce67a49206571ae5c1ebff2bb1154f0fea2ef3b1d670f1608d1e"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 42,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "roc_auc",
+      "value": 0.7762624898730759,
+      "loss": 0.2237375101269241,
+      "accuracy": 0.9333333333333333,
+      "log_loss": 0.21272930646047258
+    },
+    "seconds": 12.186428799999703
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 63,
+        "total_tokens": 709,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 646
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "genergy",
+            "output": "log_genergy"
+          },
+          {
+            "op": "ratio",
+            "numerator": "genergy",
+            "denominator": "gpuls",
+            "output": "genergy_per_gpuls"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "genergy",
+          "output": "log_genergy"
+        },
+        {
+          "op": "ratio",
+          "numerator": "genergy",
+          "denominator": "gpuls",
+          "output": "genergy_per_gpuls"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7917904401836349,
+        "loss": 0.20820955981636513,
+        "accuracy": 0.9333333333333333,
+        "log_loss": 0.20842186676139046
+      },
+      "seconds": 13.007478499996068
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 63,
+        "total_tokens": 709,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 134
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "genergy",
+            "denominator": "gpuls",
+            "output": "genergy_per_gpuls"
+          },
+          {
+            "op": "log1p",
+            "column": "energy",
+            "output": "energy_log1p"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "genergy",
+          "denominator": "gpuls",
+          "output": "genergy_per_gpuls"
+        },
+        {
+          "op": "log1p",
+          "column": "energy",
+          "output": "energy_log1p"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7854442344045368,
+        "loss": 0.2145557655954632,
+        "accuracy": 0.9333333333333333,
+        "log_loss": 0.21032453673417636
+      },
+      "seconds": 13.248946200001228
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 48,
+        "total_tokens": 694,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 134
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "genergy",
+            "output": "log_genergy"
+          },
+          {
+            "op": "ratio",
+            "numerator": "genergy",
+            "denominator": "energy",
+            "output": "genergy_per_energy"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "genergy",
+          "output": "log_genergy"
+        },
+        {
+          "op": "ratio",
+          "numerator": "genergy",
+          "denominator": "energy",
+          "output": "genergy_per_energy"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7812584391034296,
+        "loss": 0.21874156089657038,
+        "accuracy": 0.9333333333333333,
+        "log_loss": 0.2116777222180034
+      },
+      "seconds": 12.962587000001804
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 95,
+        "total_tokens": 741,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 134
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "genergy",
+            "output": "genergy_log"
+          },
+          {
+            "op": "log1p",
+            "column": "gdenergy",
+            "output": "gdenergy_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "gpuls",
+            "denominator": "gdpuls",
+            "output": "gpuls_gdpuls_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "energy",
+            "denominator": "maxenergy",
+            "output": "energy_maxenergy_ratio"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 0.814395000001241
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 75,
+        "total_tokens": 721,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 134
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "genergy",
+            "denominator": "gpuls",
+            "output": "genergy_per_gpuls"
+          },
+          {
+            "op": "ratio",
+            "numerator": "gdenergy",
+            "denominator": "gdpuls",
+            "output": "gdenergy_per_gdpuls"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "genergy",
+          "denominator": "gpuls",
+          "output": "genergy_per_gpuls"
+        },
+        {
+          "op": "ratio",
+          "numerator": "gdenergy",
+          "denominator": "gdpuls",
+          "output": "gdenergy_per_gdpuls"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7830137726167972,
+        "loss": 0.21698622738320283,
+        "accuracy": 0.9333333333333333,
+        "log_loss": 0.21084828319155194
+      },
+      "seconds": 14.835473300001468
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 63,
+        "total_tokens": 709,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 134
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "genergy",
+            "denominator": "gdenergy",
+            "output": "genergy_per_gdenergy"
+          },
+          {
+            "op": "log1p",
+            "column": "energy",
+            "output": "energy_log1p"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "genergy",
+          "denominator": "gdenergy",
+          "output": "genergy_per_gdenergy"
+        },
+        {
+          "op": "log1p",
+          "column": "energy",
+          "output": "energy_log1p"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.771536591952471,
+        "loss": 0.22846340804752896,
+        "accuracy": 0.9333333333333333,
+        "log_loss": 0.21444895522023444
+      },
+      "seconds": 13.480789100001857
+    }
+  ],
+  "complete": true
+}

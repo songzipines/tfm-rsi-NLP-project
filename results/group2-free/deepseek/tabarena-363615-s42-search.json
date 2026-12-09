@@ -1,0 +1,365 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363615",
+      "dataset": "Another-Dataset-on-used-Fiat-500",
+      "task_type": "regression",
+      "classes": [],
+      "seed": 42,
+      "phase": "validation",
+      "features": 7,
+      "fit_rows": 820,
+      "query_rows": 205,
+      "fit_rows_sha256": "cc44338f8762336e71b9a64744d516f8dbf4037c2882a9341cb1f426c671f25c",
+      "query_rows_sha256": "62293deb8b94c01ad6698207cd855beddb42ae148f849f70c73c16721d2adc34"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+      "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 42,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "rmse",
+      "value": 693.7045655554826,
+      "loss": 693.7045655554826,
+      "mae": 526.9302115091464
+    },
+    "seconds": 7.270280699995055
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 60,
+        "total_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 442
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "km",
+            "denominator": "age_in_days",
+            "output": "km_per_day"
+          },
+          {
+            "op": "log1p",
+            "column": "km",
+            "output": "log_km"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "km",
+          "denominator": "age_in_days",
+          "output": "km_per_day"
+        },
+        {
+          "op": "log1p",
+          "column": "km",
+          "output": "log_km"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 698.5482657642585,
+        "loss": 698.5482657642585,
+        "mae": 530.2217511432926
+      },
+      "seconds": 9.445333199997549
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 52,
+        "total_tokens": 494,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "km",
+            "output": "log_km"
+          },
+          {
+            "op": "log1p",
+            "column": "age_in_days",
+            "output": "log_age"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "km",
+          "output": "log_km"
+        },
+        {
+          "op": "log1p",
+          "column": "age_in_days",
+          "output": "log_age"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 701.9047944371853,
+        "loss": 701.9047944371853,
+        "mae": 535.2320526867378
+      },
+      "seconds": 8.352649699998437
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 61,
+        "total_tokens": 503,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "km",
+            "output": "km_log1p"
+          },
+          {
+            "op": "ratio",
+            "numerator": "km",
+            "denominator": "age_in_days",
+            "output": "km_per_day"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "km",
+          "output": "km_log1p"
+        },
+        {
+          "op": "ratio",
+          "numerator": "km",
+          "denominator": "age_in_days",
+          "output": "km_per_day"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 699.1837859449024,
+        "loss": 699.1837859449024,
+        "mae": 531.4340201028964
+      },
+      "seconds": 9.291982899994764
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 57,
+        "total_tokens": 499,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "km",
+            "denominator": "age_in_days",
+            "output": "km_per_day"
+          },
+          {
+            "op": "ratio",
+            "numerator": "engine_power",
+            "denominator": "age_in_days",
+            "output": "power_per_day"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "km",
+          "denominator": "age_in_days",
+          "output": "km_per_day"
+        },
+        {
+          "op": "ratio",
+          "numerator": "engine_power",
+          "denominator": "age_in_days",
+          "output": "power_per_day"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 697.0918073254187,
+        "loss": 697.0918073254187,
+        "mae": 531.8755073361281
+      },
+      "seconds": 9.242484599999443
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 60,
+        "total_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "km",
+            "denominator": "age_in_days",
+            "output": "km_per_day"
+          },
+          {
+            "op": "log1p",
+            "column": "km",
+            "output": "log_km"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "km",
+          "denominator": "age_in_days",
+          "output": "km_per_day"
+        },
+        {
+          "op": "log1p",
+          "column": "km",
+          "output": "log_km"
+        }
+      ],
+      "status": "duplicate",
+      "duplicate_of": 1,
+      "scores": {
+        "metric": "rmse",
+        "value": 698.5482657642585,
+        "loss": 698.5482657642585,
+        "mae": 530.2217511432926
+      },
+      "seconds": 0.9484812000009697
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 442,
+        "completion_tokens": 62,
+        "total_tokens": 504,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "km",
+            "output": "log_km"
+          },
+          {
+            "op": "ratio",
+            "numerator": "engine_power",
+            "denominator": "age_in_days",
+            "output": "power_per_age"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "km",
+          "output": "log_km"
+        },
+        {
+          "op": "ratio",
+          "numerator": "engine_power",
+          "denominator": "age_in_days",
+          "output": "power_per_age"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 703.4550532398998,
+        "loss": 703.4550532398998,
+        "mae": 534.2203101181402
+      },
+      "seconds": 8.442887299999711
+    }
+  ],
+  "complete": true
+}

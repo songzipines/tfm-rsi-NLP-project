@@ -1,0 +1,379 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363685",
+      "dataset": "maternal_health_risk",
+      "task_type": "multiclass",
+      "classes": [
+        "high risk",
+        "low risk",
+        "mid risk"
+      ],
+      "seed": 2026,
+      "phase": "validation",
+      "features": 6,
+      "fit_rows": 540,
+      "query_rows": 136,
+      "fit_rows_sha256": "329baa0a5810729a97109f6e13adc4fba7f9db5b6db034fa018c3a93982d3d7e",
+      "query_rows_sha256": "eedc57009cef9ca5fdea67c5862852bc770249644b1208936c8fa4208ba4cff4"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 2026,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "log_loss",
+      "value": 0.4935362318621774,
+      "loss": 0.4935362318621774,
+      "accuracy": 0.8014705882352942,
+      "log_loss": 0.4935362318621774
+    },
+    "seconds": 4.936637200000405
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 73,
+        "total_tokens": 488,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 287
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "pulse_pressure_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "BS",
+            "denominator": "Age",
+            "output": "bs_age_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "pulse_pressure_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "BS",
+          "denominator": "Age",
+          "output": "bs_age_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5089915811430508,
+        "loss": 0.5089915811430508,
+        "accuracy": 0.7867647058823529,
+        "log_loss": 0.5089915811430508
+      },
+      "seconds": 6.095642000000225
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 51,
+        "total_tokens": 466,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "pulse_pressure_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "BS",
+            "output": "BS_log"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "pulse_pressure_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "BS",
+          "output": "BS_log"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5113408844979855,
+        "loss": 0.5113408844979855,
+        "accuracy": 0.7794117647058824,
+        "log_loss": 0.5113408844979855
+      },
+      "seconds": 5.875194500004
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 67,
+        "total_tokens": 482,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "pulse_pressure_proxy_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "BS",
+            "output": "log_BS"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "pulse_pressure_proxy_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "BS",
+          "output": "log_BS"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5113408844979855,
+        "loss": 0.5113408844979855,
+        "accuracy": 0.7794117647058824,
+        "log_loss": 0.5113408844979855
+      },
+      "seconds": 6.286687799998617
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 75,
+        "total_tokens": 490,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "pulse_pressure_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "BS",
+            "denominator": "Age",
+            "output": "age_glucose_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "pulse_pressure_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "BS",
+          "denominator": "Age",
+          "output": "age_glucose_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5089915811430508,
+        "loss": 0.5089915811430508,
+        "accuracy": 0.7867647058823529,
+        "log_loss": 0.5089915811430508
+      },
+      "seconds": 6.0010178000011365
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 65,
+        "total_tokens": 480,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "pulse_pressure_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "BS",
+            "output": "log_BS"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "pulse_pressure_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "BS",
+          "output": "log_BS"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5113408844979855,
+        "loss": 0.5113408844979855,
+        "accuracy": 0.7794117647058824,
+        "log_loss": 0.5113408844979855
+      },
+      "seconds": 6.010876300002565
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 49,
+        "total_tokens": 464,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 159
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "SystolicBP",
+            "denominator": "DiastolicBP",
+            "output": "bp_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "BS",
+            "output": "log_bs"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "SystolicBP",
+          "denominator": "DiastolicBP",
+          "output": "bp_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "BS",
+          "output": "log_bs"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5113408844979855,
+        "loss": 0.5113408844979855,
+        "accuracy": 0.7794117647058824,
+        "log_loss": 0.5113408844979855
+      },
+      "seconds": 6.21422149999853
+    }
+  ],
+  "complete": true
+}

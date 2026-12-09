@@ -1,0 +1,374 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363698",
+      "dataset": "QSAR_fish_toxicity",
+      "task_type": "regression",
+      "classes": [],
+      "seed": 2026,
+      "phase": "validation",
+      "features": 6,
+      "fit_rows": 483,
+      "query_rows": 121,
+      "fit_rows_sha256": "569e09f7e2dd17a5c8a4d6eb7b82d45a7a138c04743b77fff33e4fc66610ffa6",
+      "query_rows_sha256": "a87dc9a4a81badd287a67b53e9916fe454358e879cccfb24d46f0d0c776c551f"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+      "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 2026,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "offline",
+      "sha256": "6f58957c32215ebc5a1c63e1d8c0e4d54b87ffd4213a1feb556bf5e8c8b860e8"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "rmse",
+      "value": 0.7919527277163853,
+      "loss": 0.7919527277163853,
+      "mae": 0.5817359812003522
+    },
+    "seconds": 3.9966229000056046
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "NdssC",
+            "output": "NdssC_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "GATS1i",
+            "denominator": "MLOGP",
+            "output": "GATS1i_per_MLOGP"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "NdssC",
+          "output": "NdssC_log"
+        },
+        {
+          "op": "ratio",
+          "numerator": "GATS1i",
+          "denominator": "MLOGP",
+          "output": "GATS1i_per_MLOGP"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8009660816214271,
+        "loss": 0.8009660816214271,
+        "mae": 0.5917386747076491
+      },
+      "seconds": 4.049912499998754
+    },
+    {
+      "round": 2,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "CIC0",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "clip",
+            "column": "GATS1i",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "MLOGP",
+            "output": "MLOGP_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "CIC0",
+            "denominator": "SM1_Dz(Z)",
+            "output": "CIC0_over_SM1"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "CIC0",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "clip",
+          "column": "GATS1i",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "MLOGP",
+          "output": "MLOGP_log"
+        },
+        {
+          "op": "ratio",
+          "numerator": "CIC0",
+          "denominator": "SM1_Dz(Z)",
+          "output": "CIC0_over_SM1"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8066184022015688,
+        "loss": 0.8066184022015688,
+        "mae": 0.6001690657789057
+      },
+      "seconds": 4.243520500000159
+    },
+    {
+      "round": 3,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "GATS1i",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "CIC0",
+            "output": "CIC0_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "MLOGP",
+            "denominator": "SM1_Dz(Z)",
+            "output": "MLOGP_per_SM1"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "GATS1i",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "CIC0",
+          "output": "CIC0_log"
+        },
+        {
+          "op": "ratio",
+          "numerator": "MLOGP",
+          "denominator": "SM1_Dz(Z)",
+          "output": "MLOGP_per_SM1"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8045403276951569,
+        "loss": 0.8045403276951569,
+        "mae": 0.596049459185482
+      },
+      "seconds": 4.098100700000941
+    },
+    {
+      "round": 4,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "MLOGP",
+            "output": "MLOGP_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "SM1_Dz(Z)",
+            "denominator": "CIC0",
+            "output": "SM1_Dz_per_CIC0"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "MLOGP",
+          "output": "MLOGP_log"
+        },
+        {
+          "op": "ratio",
+          "numerator": "SM1_Dz(Z)",
+          "denominator": "CIC0",
+          "output": "SM1_Dz_per_CIC0"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8030755966780478,
+        "loss": 0.8030755966780478,
+        "mae": 0.5957940576529699
+      },
+      "seconds": 4.011861900005897
+    },
+    {
+      "round": 5,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "GATS1i",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "clip",
+            "column": "SM1_Dz(Z)",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "MLOGP",
+            "output": "MLOGP_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "SM1_Dz(Z)",
+            "denominator": "GATS1i",
+            "output": "SM_over_GATS"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "GATS1i",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "clip",
+          "column": "SM1_Dz(Z)",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "MLOGP",
+          "output": "MLOGP_log"
+        },
+        {
+          "op": "ratio",
+          "numerator": "SM1_Dz(Z)",
+          "denominator": "GATS1i",
+          "output": "SM_over_GATS"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8065411080327229,
+        "loss": 0.8065411080327229,
+        "mae": 0.5965635117853969
+      },
+      "seconds": 4.126041700001224
+    },
+    {
+      "round": 6,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "CIC0"
+          },
+          {
+            "op": "impute",
+            "column": "MLOGP"
+          },
+          {
+            "op": "log1p",
+            "column": "MLOGP",
+            "output": "MLOGP_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "CIC0",
+            "denominator": "GATS1i",
+            "output": "CIC0_GATS1i_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "CIC0"
+        },
+        {
+          "op": "impute",
+          "column": "MLOGP"
+        },
+        {
+          "op": "log1p",
+          "column": "MLOGP",
+          "output": "MLOGP_log"
+        },
+        {
+          "op": "ratio",
+          "numerator": "CIC0",
+          "denominator": "GATS1i",
+          "output": "CIC0_GATS1i_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8060819866634054,
+        "loss": 0.8060819866634054,
+        "mae": 0.5970528485400617
+      },
+      "seconds": 4.145874100002402
+    }
+  ],
+  "complete": true
+}

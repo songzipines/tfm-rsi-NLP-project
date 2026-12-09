@@ -1,0 +1,410 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363614",
+      "dataset": "anneal",
+      "task_type": "multiclass",
+      "classes": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "U"
+      ],
+      "seed": 42,
+      "phase": "validation",
+      "features": 38,
+      "fit_rows": 478,
+      "query_rows": 120,
+      "fit_rows_sha256": "14e181111b39bf73afc72f76db10341d4dad32050d07b46d8499749420d76a36",
+      "query_rows_sha256": "b190a9741ebdc9278f540cc1685550cc84833626f31823046e9eab3b0fb55989"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 42,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "log_loss",
+      "value": 0.04701290080924796,
+      "loss": 0.04701290080924796,
+      "accuracy": 0.9833333333333333,
+      "log_loss": 0.04701290080924796
+    },
+    "seconds": 5.629820100002689
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1240,
+        "completion_tokens": 92,
+        "total_tokens": 1332,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1240
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "carbon",
+            "denominator": "strength",
+            "output": "carbon_strength_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "thick",
+            "denominator": "len",
+            "output": "thick_len_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "width",
+            "output": "log_width"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 0.7345668999987538
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1240,
+        "completion_tokens": 109,
+        "total_tokens": 1349,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 216
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "carbon"
+          },
+          {
+            "op": "clip",
+            "column": "width",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "ratio",
+            "numerator": "thick",
+            "denominator": "width",
+            "output": "thick_width_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "len",
+            "denominator": "width",
+            "output": "len_width_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "impute",
+          "column": "carbon"
+        },
+        {
+          "op": "clip",
+          "column": "width",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "ratio",
+          "numerator": "thick",
+          "denominator": "width",
+          "output": "thick_width_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "len",
+          "denominator": "width",
+          "output": "len_width_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.05779127200800641,
+        "loss": 0.05779127200800641,
+        "accuracy": 0.9833333333333333,
+        "log_loss": 0.05779127200800641
+      },
+      "seconds": 6.240901199998916
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1240,
+        "completion_tokens": 59,
+        "total_tokens": 1299,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 216
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "thick",
+            "denominator": "width",
+            "output": "thick_width_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "len",
+            "output": "log_len"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "thick",
+          "denominator": "width",
+          "output": "thick_width_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "len",
+          "output": "log_len"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.056266773627491946,
+        "loss": 0.056266773627491946,
+        "accuracy": 0.9833333333333333,
+        "log_loss": 0.056266773627491946
+      },
+      "seconds": 6.314886399995885
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1240,
+        "completion_tokens": 68,
+        "total_tokens": 1308,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 216
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "thick",
+            "denominator": "width",
+            "output": "thick_width_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "len",
+            "denominator": "width",
+            "output": "len_width_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "thick",
+          "denominator": "width",
+          "output": "thick_width_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "len",
+          "denominator": "width",
+          "output": "len_width_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.05792873383214824,
+        "loss": 0.05792873383214824,
+        "accuracy": 0.9833333333333333,
+        "log_loss": 0.05792873383214824
+      },
+      "seconds": 6.386956700000155
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1240,
+        "completion_tokens": 102,
+        "total_tokens": 1342,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 216
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "thick",
+            "denominator": "width",
+            "output": "thick_width_ratio"
+          },
+          {
+            "op": "log1p",
+            "column": "len",
+            "output": "len_log1p"
+          },
+          {
+            "op": "impute",
+            "column": "carbon"
+          },
+          {
+            "op": "clip",
+            "column": "thick",
+            "lower": 0.01,
+            "upper": 0.99
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "thick",
+          "denominator": "width",
+          "output": "thick_width_ratio"
+        },
+        {
+          "op": "log1p",
+          "column": "len",
+          "output": "len_log1p"
+        },
+        {
+          "op": "impute",
+          "column": "carbon"
+        },
+        {
+          "op": "clip",
+          "column": "thick",
+          "lower": 0.01,
+          "upper": 0.99
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.055553034437440404,
+        "loss": 0.055553034437440404,
+        "accuracy": 0.9833333333333333,
+        "log_loss": 0.055553034437440404
+      },
+      "seconds": 6.9368661000044085
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1240,
+        "completion_tokens": 68,
+        "total_tokens": 1308,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 216
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "len",
+            "denominator": "width",
+            "output": "len_width_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "width",
+            "denominator": "thick",
+            "output": "width_thick_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "len",
+          "denominator": "width",
+          "output": "len_width_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "width",
+          "denominator": "thick",
+          "output": "width_thick_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.06463321989991652,
+        "loss": 0.06463321989991652,
+        "accuracy": 0.9833333333333333,
+        "log_loss": 0.06463321989991652
+      },
+      "seconds": 7.0916722000038135
+    }
+  ],
+  "complete": true
+}

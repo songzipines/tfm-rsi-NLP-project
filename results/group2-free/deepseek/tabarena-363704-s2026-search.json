@@ -1,0 +1,371 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363704",
+      "dataset": "students_dropout_and_academic_success",
+      "task_type": "multiclass",
+      "classes": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+      ],
+      "seed": 2026,
+      "phase": "validation",
+      "features": 36,
+      "fit_rows": 2359,
+      "query_rows": 590,
+      "fit_rows_sha256": "0283892cd33507f7cecc99c76c34bc819a0f6ad6d00080ddd2e6e8a83484d608",
+      "query_rows_sha256": "de634dbab658ff0e74d8332aff6ee86b6840048a689cf9c42cd7e73b6048ecdb"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 2026,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "log_loss",
+      "value": 0.5380898832301848,
+      "loss": 0.5380898832301848,
+      "accuracy": 0.7711864406779662,
+      "log_loss": 0.5380898832301848
+    },
+    "seconds": 39.545229800001835
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1338,
+        "completion_tokens": 176,
+        "total_tokens": 1514,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1210
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_1st_sem_approved",
+            "denominator": "Curricular_units_1st_sem_enrolled",
+            "output": "success_rate_1st_sem"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_2nd_sem_approved",
+            "denominator": "Curricular_units_2nd_sem_enrolled",
+            "output": "success_rate_2nd_sem"
+          },
+          {
+            "op": "log1p",
+            "column": "Age_at_enrollment",
+            "output": "log_age"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Admission_grade",
+            "denominator": "Previous_qualification_grade",
+            "output": "admission_qual_ratio"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 1.6908656000014162
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1338,
+        "completion_tokens": 112,
+        "total_tokens": 1450,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_1st_sem_approved",
+            "denominator": "Curricular_units_1st_sem_enrolled",
+            "output": "sem1_approval_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_2nd_sem_approved",
+            "denominator": "Curricular_units_2nd_sem_enrolled",
+            "output": "sem2_approval_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_1st_sem_approved",
+          "denominator": "Curricular_units_1st_sem_enrolled",
+          "output": "sem1_approval_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_2nd_sem_approved",
+          "denominator": "Curricular_units_2nd_sem_enrolled",
+          "output": "sem2_approval_ratio"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5402869539281588,
+        "loss": 0.5402869539281588,
+        "accuracy": 0.7745762711864407,
+        "log_loss": 0.5402869539281588
+      },
+      "seconds": 32.79866039999615
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1338,
+        "completion_tokens": 112,
+        "total_tokens": 1450,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_1st_sem_approved",
+            "denominator": "Curricular_units_1st_sem_enrolled",
+            "output": "sem1_approval_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_2nd_sem_approved",
+            "denominator": "Curricular_units_2nd_sem_enrolled",
+            "output": "sem2_approval_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_1st_sem_approved",
+          "denominator": "Curricular_units_1st_sem_enrolled",
+          "output": "sem1_approval_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_2nd_sem_approved",
+          "denominator": "Curricular_units_2nd_sem_enrolled",
+          "output": "sem2_approval_ratio"
+        }
+      ],
+      "status": "duplicate",
+      "duplicate_of": 2,
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5402869539281588,
+        "loss": 0.5402869539281588,
+        "accuracy": 0.7745762711864407,
+        "log_loss": 0.5402869539281588
+      },
+      "seconds": 0.8748560000021826
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1338,
+        "completion_tokens": 192,
+        "total_tokens": 1530,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_2nd_sem_approved",
+            "denominator": "Curricular_units_2nd_sem_enrolled",
+            "output": "sem2_approval_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_1st_sem_approved",
+            "denominator": "Curricular_units_1st_sem_enrolled",
+            "output": "sem1_approval_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_2nd_sem_approved",
+            "denominator": "Curricular_units_2nd_sem_evaluations",
+            "output": "sem2_approved_per_eval"
+          },
+          {
+            "op": "log1p",
+            "column": "Age_at_enrollment",
+            "output": "log_age_enrollment"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 0.9999725000016042
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1338,
+        "completion_tokens": 112,
+        "total_tokens": 1450,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_1st_sem_approved",
+            "denominator": "Curricular_units_1st_sem_enrolled",
+            "output": "sem1_approval_ratio"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_2nd_sem_approved",
+            "denominator": "Curricular_units_2nd_sem_enrolled",
+            "output": "sem2_approval_ratio"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_1st_sem_approved",
+          "denominator": "Curricular_units_1st_sem_enrolled",
+          "output": "sem1_approval_ratio"
+        },
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_2nd_sem_approved",
+          "denominator": "Curricular_units_2nd_sem_enrolled",
+          "output": "sem2_approval_ratio"
+        }
+      ],
+      "status": "duplicate",
+      "duplicate_of": 2,
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5402869539281588,
+        "loss": 0.5402869539281588,
+        "accuracy": 0.7745762711864407,
+        "log_loss": 0.5402869539281588
+      },
+      "seconds": 0.8309919000021182
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 1338,
+        "completion_tokens": 110,
+        "total_tokens": 1448,
+        "prompt_tokens_details": {
+          "cached_tokens": 1152
+        },
+        "prompt_cache_hit_tokens": 1152,
+        "prompt_cache_miss_tokens": 186
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_1st_sem_approved",
+            "denominator": "Curricular_units_1st_sem_enrolled",
+            "output": "sem1_approval_rate"
+          },
+          {
+            "op": "ratio",
+            "numerator": "Curricular_units_2nd_sem_approved",
+            "denominator": "Curricular_units_2nd_sem_enrolled",
+            "output": "sem2_approval_rate"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_1st_sem_approved",
+          "denominator": "Curricular_units_1st_sem_enrolled",
+          "output": "sem1_approval_rate"
+        },
+        {
+          "op": "ratio",
+          "numerator": "Curricular_units_2nd_sem_approved",
+          "denominator": "Curricular_units_2nd_sem_enrolled",
+          "output": "sem2_approval_rate"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "log_loss",
+        "value": 0.5402869539281588,
+        "loss": 0.5402869539281588,
+        "accuracy": 0.7745762711864407,
+        "log_loss": 0.5402869539281588
+      },
+      "seconds": 32.498458900001424
+    }
+  ],
+  "complete": true
+}

@@ -1,0 +1,79 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "free",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363621",
+    "dataset": "blood-transfusion-service-center",
+    "task_type": "binary",
+    "classes": [
+      "No",
+      "Yes"
+    ],
+    "seed": 2026,
+    "phase": "test",
+    "features": 4,
+    "fit_rows": 498,
+    "query_rows": 250,
+    "fit_rows_sha256": "a58cefba4aeec616c1483136e472e4a5af9001cae7ff25d8178bb62f5b4e03c9",
+    "query_rows_sha256": "c232819371f0cc4c75a7f84692d207d411d038dee22e3ec0637c5f55fb6ce302"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 2026,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [
+    {
+      "op": "clip",
+      "column": "MonthsSinceLastDonation",
+      "lower": 0.01,
+      "upper": 0.99
+    },
+    {
+      "op": "log1p",
+      "column": "TotalBloodDonated",
+      "output": "log_total_blood"
+    },
+    {
+      "op": "ratio",
+      "numerator": "NumberOfDonations",
+      "denominator": "MonthsSinceFirstDonation",
+      "output": "donation_rate"
+    }
+  ],
+  "search": {
+    "sha256": "23d14991fc6e58d30c67abb339c78722b46099ad9d0ca1d6fd2332ae57a95868",
+    "round": 5,
+    "validation": {
+      "metric": "roc_auc",
+      "value": 0.7793311403508772,
+      "loss": 0.22066885964912275,
+      "accuracy": 0.76,
+      "log_loss": 0.4676376704278974
+    },
+    "source": {
+      "type": "offline",
+      "sha256": "26220794fc65a15dce6b84fca96334a4f453f37e394c01305374c04a1301e430"
+    },
+    "api_calls": 0
+  },
+  "scores": {
+    "metric": "roc_auc",
+    "value": 0.7371929824561404,
+    "loss": 0.2628070175438596,
+    "accuracy": 0.796,
+    "log_loss": 0.4828558046953324
+  },
+  "seconds": 4.779676400001335
+}

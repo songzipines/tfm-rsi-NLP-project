@@ -1,0 +1,364 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363698",
+      "dataset": "QSAR_fish_toxicity",
+      "task_type": "regression",
+      "classes": [],
+      "seed": 2026,
+      "phase": "validation",
+      "features": 6,
+      "fit_rows": 483,
+      "query_rows": 121,
+      "fit_rows_sha256": "569e09f7e2dd17a5c8a4d6eb7b82d45a7a138c04743b77fff33e4fc66610ffa6",
+      "query_rows_sha256": "a87dc9a4a81badd287a67b53e9916fe454358e879cccfb24d46f0d0c776c551f"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+      "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 2026,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "rmse",
+      "value": 0.791952735376713,
+      "loss": 0.791952735376713,
+      "mae": 0.5817359792299507
+    },
+    "seconds": 3.604794300001231
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 72,
+        "total_tokens": 495,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 295
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "MLOGP",
+            "denominator": "GATS1i",
+            "output": "MLOGP_over_GATS1i"
+          },
+          {
+            "op": "log1p",
+            "column": "NdsCH",
+            "output": "log1p_NdsCH"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "MLOGP",
+          "denominator": "GATS1i",
+          "output": "MLOGP_over_GATS1i"
+        },
+        {
+          "op": "log1p",
+          "column": "NdsCH",
+          "output": "log1p_NdsCH"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8050311897484723,
+        "loss": 0.8050311897484723,
+        "mae": 0.5930394319305735
+      },
+      "seconds": 5.0807889999996405
+    },
+    {
+      "round": 2,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 59,
+        "total_tokens": 482,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 167
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "CIC0",
+            "output": "CIC0_log1p"
+          },
+          {
+            "op": "ratio",
+            "numerator": "MLOGP",
+            "denominator": "GATS1i",
+            "output": "MLOGP_over_GATS1i"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "CIC0",
+          "output": "CIC0_log1p"
+        },
+        {
+          "op": "ratio",
+          "numerator": "MLOGP",
+          "denominator": "GATS1i",
+          "output": "MLOGP_over_GATS1i"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8028337748324218,
+        "loss": 0.8028337748324218,
+        "mae": 0.591208763311717
+      },
+      "seconds": 4.956912399997236
+    },
+    {
+      "round": 3,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 72,
+        "total_tokens": 495,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 167
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "ratio",
+            "numerator": "MLOGP",
+            "denominator": "CIC0",
+            "output": "MLOGP_per_CIC0"
+          },
+          {
+            "op": "log1p",
+            "column": "GATS1i",
+            "output": "log1p_GATS1i"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "ratio",
+          "numerator": "MLOGP",
+          "denominator": "CIC0",
+          "output": "MLOGP_per_CIC0"
+        },
+        {
+          "op": "log1p",
+          "column": "GATS1i",
+          "output": "log1p_GATS1i"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8048757596928705,
+        "loss": 0.8048757596928705,
+        "mae": 0.5937341682024238
+      },
+      "seconds": 5.010851599996386
+    },
+    {
+      "round": 4,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 72,
+        "total_tokens": 495,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 167
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "MLOGP",
+            "output": "MLOGP_log1p"
+          },
+          {
+            "op": "ratio",
+            "numerator": "CIC0",
+            "denominator": "GATS1i",
+            "output": "CIC0_over_GATS1i"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "MLOGP",
+          "output": "MLOGP_log1p"
+        },
+        {
+          "op": "ratio",
+          "numerator": "CIC0",
+          "denominator": "GATS1i",
+          "output": "CIC0_over_GATS1i"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8060820034939018,
+        "loss": 0.8060820034939018,
+        "mae": 0.597052871692279
+      },
+      "seconds": 4.70707279999624
+    },
+    {
+      "round": 5,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 70,
+        "total_tokens": 493,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 167
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "CIC0",
+            "output": "log_CIC0"
+          },
+          {
+            "op": "ratio",
+            "numerator": "MLOGP",
+            "denominator": "GATS1i",
+            "output": "MLOGP_per_GATS1i"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "CIC0",
+          "output": "log_CIC0"
+        },
+        {
+          "op": "ratio",
+          "numerator": "MLOGP",
+          "denominator": "GATS1i",
+          "output": "MLOGP_per_GATS1i"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8028337748324218,
+        "loss": 0.8028337748324218,
+        "mae": 0.591208763311717
+      },
+      "seconds": 4.719588500003738
+    },
+    {
+      "round": 6,
+      "api_calls": 1,
+      "request_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 423,
+        "completion_tokens": 70,
+        "total_tokens": 493,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 167
+      },
+      "candidate": {
+        "operations": [
+          {
+            "op": "log1p",
+            "column": "CIC0",
+            "output": "CIC0_log"
+          },
+          {
+            "op": "ratio",
+            "numerator": "MLOGP",
+            "denominator": "SM1_Dz(Z)",
+            "output": "MLOGP_over_SM1"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "log1p",
+          "column": "CIC0",
+          "output": "CIC0_log"
+        },
+        {
+          "op": "ratio",
+          "numerator": "MLOGP",
+          "denominator": "SM1_Dz(Z)",
+          "output": "MLOGP_over_SM1"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "rmse",
+        "value": 0.8040397875974188,
+        "loss": 0.8040397875974188,
+        "mae": 0.5959314873080608
+      },
+      "seconds": 4.864643100001558
+    }
+  ],
+  "complete": true
+}

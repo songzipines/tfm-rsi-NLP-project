@@ -1,0 +1,73 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "free",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363700",
+    "dataset": "seismic-bumps",
+    "task_type": "binary",
+    "classes": [
+      "No",
+      "Yes"
+    ],
+    "seed": 2026,
+    "phase": "test",
+    "features": 15,
+    "fit_rows": 1722,
+    "query_rows": 862,
+    "fit_rows_sha256": "9b5a107f475565cbb9c4898b9f38d008a623b9ce216af2316dfe9402b6c98b09",
+    "query_rows_sha256": "7a6f0de5fd2519bceb3d1bf7f2efa5636b485792be21afa78415d0b933dacbc3"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 2026,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [
+    {
+      "op": "ratio",
+      "numerator": "genergy",
+      "denominator": "gpuls",
+      "output": "genergy_per_gpuls"
+    },
+    {
+      "op": "log1p",
+      "column": "energy",
+      "output": "log_energy"
+    }
+  ],
+  "search": {
+    "sha256": "95ac8ca63d327d88d5e69e4ef6d180a646de86ad2a04c94bf1970d7a13e1f467",
+    "round": 5,
+    "validation": {
+      "metric": "roc_auc",
+      "value": 0.8316230083715905,
+      "loss": 0.16837699162840947,
+      "accuracy": 0.9333333333333333,
+      "log_loss": 0.19949383874011944
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    },
+    "api_calls": 6
+  },
+  "scores": {
+    "metric": "roc_auc",
+    "value": 0.7997384766263484,
+    "loss": 0.20026152337365155,
+    "accuracy": 0.9338747099767981,
+    "log_loss": 0.20116921276315325
+  },
+  "seconds": 19.352660900003684
+}

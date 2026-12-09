@@ -1,0 +1,69 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "free",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363708",
+    "dataset": "wine_quality",
+    "task_type": "regression",
+    "classes": [],
+    "seed": 42,
+    "phase": "test",
+    "features": 12,
+    "fit_rows": 4331,
+    "query_rows": 2166,
+    "fit_rows_sha256": "ffac65b387862ad27db48795b8e6665009ddf7b8804eab52600525fd46cf2814",
+    "query_rows_sha256": "0699a71a4a823e8aadfe2348ed52c4c193157407ed4e68fd193a74ddcf32f7ee"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-regressor-v2-20260212.ckpt",
+    "sha256": "0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 42,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [
+    {
+      "op": "ratio",
+      "numerator": "free_sulfur_dioxide",
+      "denominator": "total_sulfur_dioxide",
+      "output": "free_so2_ratio"
+    },
+    {
+      "op": "ratio",
+      "numerator": "alcohol",
+      "denominator": "density",
+      "output": "alcohol_density_ratio"
+    }
+  ],
+  "search": {
+    "sha256": "5766eaa465a00354fbfd6af7e3367bee7dd7ec418e9368eae1b6b0e544a8dfc9",
+    "round": 5,
+    "validation": {
+      "metric": "rmse",
+      "value": 0.638852551262704,
+      "loss": 0.638852551262704,
+      "mae": 0.43969975100806563
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    },
+    "api_calls": 6
+  },
+  "scores": {
+    "metric": "rmse",
+    "value": 0.587496978773067,
+    "loss": 0.587496978773067,
+    "mae": 0.39682860486725363
+  },
+  "seconds": 67.42464359999576
+}

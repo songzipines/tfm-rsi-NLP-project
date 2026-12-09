@@ -1,0 +1,299 @@
+{
+  "identity": {
+    "protocol": "tabicl-pipeline-v1",
+    "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+    "split": {
+      "benchmark": "tabarena",
+      "task": "363621",
+      "dataset": "blood-transfusion-service-center",
+      "task_type": "binary",
+      "classes": [
+        "No",
+        "Yes"
+      ],
+      "seed": 2026,
+      "phase": "validation",
+      "features": 4,
+      "fit_rows": 398,
+      "query_rows": 100,
+      "fit_rows_sha256": "7e1e52735ce46045fa08cc8192ed0f0a683d7c0982cb79f9049c6e39177ea649",
+      "query_rows_sha256": "e26c049d1e34e7d850782aedb048919980d61aff8cc62bd46d4c4666dd627152"
+    },
+    "tabicl": {
+      "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+      "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+      "tabicl": "2.2.0",
+      "torch": "2.9.1+cpu",
+      "device": "cpu",
+      "device_name": "cpu",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "sklearn": "1.7.2",
+      "seed": 2026,
+      "threads": 4,
+      "n_estimators": 8
+    },
+    "method": "free",
+    "budget": {
+      "attempts": 6,
+      "max_per_stage": 2,
+      "max_output_tokens": 800
+    },
+    "source": {
+      "type": "offline",
+      "sha256": "26220794fc65a15dce6b84fca96334a4f453f37e394c01305374c04a1301e430"
+    }
+  },
+  "baseline": {
+    "round": 0,
+    "operations": [],
+    "scores": {
+      "metric": "roc_auc",
+      "value": 0.7689144736842106,
+      "loss": 0.23108552631578938,
+      "accuracy": 0.74,
+      "log_loss": 0.47303738372247955
+    },
+    "seconds": 3.0057830000005197
+  },
+  "attempts": [
+    {
+      "round": 1,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "MonthsSinceLastDonation",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "TotalBloodDonated",
+            "output": "log_total_donated"
+          },
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "NumberOfDonations",
+            "output": "blood_per_donation"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "MonthsSinceLastDonation",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "TotalBloodDonated",
+          "output": "log_total_donated"
+        },
+        {
+          "op": "ratio",
+          "numerator": "TotalBloodDonated",
+          "denominator": "NumberOfDonations",
+          "output": "blood_per_donation"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7683662280701756,
+        "loss": 0.23163377192982437,
+        "accuracy": 0.74,
+        "log_loss": 0.4729808721420673
+      },
+      "seconds": 3.4990121999944677
+    },
+    {
+      "round": 2,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "MonthsSinceLastDonation",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "TotalBloodDonated",
+            "output": "log_total_blood_donated"
+          },
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "NumberOfDonations",
+            "output": "avg_blood_per_donation"
+          },
+          {
+            "op": "ratio",
+            "numerator": "NumberOfDonations",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "donation_rate"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 6.479999865405262e-05
+    },
+    {
+      "round": 3,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "TotalBloodDonated",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "TotalBloodDonated",
+            "output": "log_total_donated"
+          },
+          {
+            "op": "log1p",
+            "column": "NumberOfDonations",
+            "output": "log_num_donations"
+          },
+          {
+            "op": "ratio",
+            "numerator": "TotalBloodDonated",
+            "denominator": "NumberOfDonations",
+            "output": "avg_donation_amount"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 4.690000059781596e-05
+    },
+    {
+      "round": 4,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "impute",
+            "column": "MonthsSinceLastDonation"
+          },
+          {
+            "op": "log1p",
+            "column": "NumberOfDonations",
+            "output": "log_donations"
+          },
+          {
+            "op": "log1p",
+            "column": "TotalBloodDonated",
+            "output": "log_total_donated"
+          },
+          {
+            "op": "ratio",
+            "numerator": "MonthsSinceLastDonation",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "recency_ratio"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 3.18000020342879e-05
+    },
+    {
+      "round": 5,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "MonthsSinceLastDonation",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "TotalBloodDonated",
+            "output": "log_total_blood"
+          },
+          {
+            "op": "ratio",
+            "numerator": "NumberOfDonations",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "donation_rate"
+          }
+        ]
+      },
+      "operations": [
+        {
+          "op": "clip",
+          "column": "MonthsSinceLastDonation",
+          "lower": 0.01,
+          "upper": 0.99
+        },
+        {
+          "op": "log1p",
+          "column": "TotalBloodDonated",
+          "output": "log_total_blood"
+        },
+        {
+          "op": "ratio",
+          "numerator": "NumberOfDonations",
+          "denominator": "MonthsSinceFirstDonation",
+          "output": "donation_rate"
+        }
+      ],
+      "status": "evaluated",
+      "scores": {
+        "metric": "roc_auc",
+        "value": 0.7793311403508772,
+        "loss": 0.22066885964912275,
+        "accuracy": 0.76,
+        "log_loss": 0.4676376704278974
+      },
+      "seconds": 3.5603505999970366
+    },
+    {
+      "round": 6,
+      "api_calls": 0,
+      "candidate": {
+        "operations": [
+          {
+            "op": "clip",
+            "column": "TotalBloodDonated",
+            "lower": 0.01,
+            "upper": 0.99
+          },
+          {
+            "op": "log1p",
+            "column": "TotalBloodDonated",
+            "output": "LogTotalBloodDonated"
+          },
+          {
+            "op": "ratio",
+            "numerator": "MonthsSinceLastDonation",
+            "denominator": "MonthsSinceFirstDonation",
+            "output": "RecencyRatio"
+          },
+          {
+            "op": "log1p",
+            "column": "NumberOfDonations",
+            "output": "LogNumberOfDonations"
+          }
+        ]
+      },
+      "status": "invalid",
+      "error": "Too many features operations",
+      "seconds": 3.819999983534217e-05
+    }
+  ],
+  "complete": true
+}

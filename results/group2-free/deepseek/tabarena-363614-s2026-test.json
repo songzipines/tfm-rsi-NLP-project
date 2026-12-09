@@ -1,0 +1,76 @@
+{
+  "protocol": "tabicl-pipeline-v1",
+  "config_sha256": "ca6ad1f690d494099a86d50560b6f807746a3eb57b68410071cfe2b5b6474823",
+  "method": "free",
+  "split": {
+    "benchmark": "tabarena",
+    "task": "363614",
+    "dataset": "anneal",
+    "task_type": "multiclass",
+    "classes": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "U"
+    ],
+    "seed": 2026,
+    "phase": "test",
+    "features": 38,
+    "fit_rows": 598,
+    "query_rows": 300,
+    "fit_rows_sha256": "f5382535bd129fd56b7ca3393c0a0b1dfee054ecd69112a28dd851ee36c91eb0",
+    "query_rows_sha256": "64bdf31db49fd1dc18bac89d86d3b7abaf0e4a6f358b9de063990e9f16a82ece"
+  },
+  "tabicl": {
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+    "tabicl": "2.2.0",
+    "torch": "2.9.1+cpu",
+    "device": "cpu",
+    "device_name": "cpu",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.7.2",
+    "seed": 2026,
+    "threads": 4,
+    "n_estimators": 8
+  },
+  "operations": [
+    {
+      "op": "ratio",
+      "numerator": "width",
+      "denominator": "thick",
+      "output": "width_thick_ratio"
+    },
+    {
+      "op": "log1p",
+      "column": "len",
+      "output": "log_len"
+    }
+  ],
+  "search": {
+    "sha256": "19ab982bb07c94905d75ae476be7e1f81f378a6b860618588ab626600de1e52d",
+    "round": 4,
+    "validation": {
+      "metric": "log_loss",
+      "value": 0.04449615485024634,
+      "loss": 0.04449615485024634,
+      "accuracy": 0.9916666666666667,
+      "log_loss": 0.04449615485024634
+    },
+    "source": {
+      "type": "deepseek",
+      "model": "deepseek-flash"
+    },
+    "api_calls": 6
+  },
+  "scores": {
+    "metric": "log_loss",
+    "value": 0.027876950115980504,
+    "loss": 0.027876950115980504,
+    "accuracy": 0.9933333333333333,
+    "log_loss": 0.027876950115980504
+  },
+  "seconds": 8.855788499997288
+}

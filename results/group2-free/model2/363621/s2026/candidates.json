@@ -1,0 +1,147 @@
+[
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "MonthsSinceLastDonation",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "TotalBloodDonated",
+        "output": "log_total_donated"
+      },
+      {
+        "op": "ratio",
+        "numerator": "TotalBloodDonated",
+        "denominator": "NumberOfDonations",
+        "output": "blood_per_donation"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "MonthsSinceLastDonation",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "TotalBloodDonated",
+        "output": "log_total_blood_donated"
+      },
+      {
+        "op": "ratio",
+        "numerator": "TotalBloodDonated",
+        "denominator": "NumberOfDonations",
+        "output": "avg_blood_per_donation"
+      },
+      {
+        "op": "ratio",
+        "numerator": "NumberOfDonations",
+        "denominator": "MonthsSinceFirstDonation",
+        "output": "donation_rate"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "TotalBloodDonated",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "TotalBloodDonated",
+        "output": "log_total_donated"
+      },
+      {
+        "op": "log1p",
+        "column": "NumberOfDonations",
+        "output": "log_num_donations"
+      },
+      {
+        "op": "ratio",
+        "numerator": "TotalBloodDonated",
+        "denominator": "NumberOfDonations",
+        "output": "avg_donation_amount"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "impute",
+        "column": "MonthsSinceLastDonation"
+      },
+      {
+        "op": "log1p",
+        "column": "NumberOfDonations",
+        "output": "log_donations"
+      },
+      {
+        "op": "log1p",
+        "column": "TotalBloodDonated",
+        "output": "log_total_donated"
+      },
+      {
+        "op": "ratio",
+        "numerator": "MonthsSinceLastDonation",
+        "denominator": "MonthsSinceFirstDonation",
+        "output": "recency_ratio"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "MonthsSinceLastDonation",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "TotalBloodDonated",
+        "output": "log_total_blood"
+      },
+      {
+        "op": "ratio",
+        "numerator": "NumberOfDonations",
+        "denominator": "MonthsSinceFirstDonation",
+        "output": "donation_rate"
+      }
+    ]
+  },
+  {
+    "operations": [
+      {
+        "op": "clip",
+        "column": "TotalBloodDonated",
+        "lower": 0.01,
+        "upper": 0.99
+      },
+      {
+        "op": "log1p",
+        "column": "TotalBloodDonated",
+        "output": "LogTotalBloodDonated"
+      },
+      {
+        "op": "ratio",
+        "numerator": "MonthsSinceLastDonation",
+        "denominator": "MonthsSinceFirstDonation",
+        "output": "RecencyRatio"
+      },
+      {
+        "op": "log1p",
+        "column": "NumberOfDonations",
+        "output": "LogNumberOfDonations"
+      }
+    ]
+  }
+]
