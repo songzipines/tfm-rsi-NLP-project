@@ -1,4 +1,56 @@
-# TFM RSI NLP Project
+# When Does Validation Feedback Help an LLM Improve Tabular Pipelines?
+
+**CUHK-Shenzhen NLP · Fall 2026 · Track A · LLM agents and harness engineering**
+
+[组员入口与分工](docs/course/README.md) · [实验结果和案例](docs/course/evidence.md) · [Report 与 Poster](docs/course/writing.md) · [四分钟讲解与问答](docs/course/pitch.md)
+
+We study how an LLM uses executable feedback to revise preprocessing and feature engineering for a frozen TabICLv2 predictor. Our two feedback branches diagnose high-error groups or measure what happens when an operation is removed. We then choose one pipeline by training-fold validation. No model weights are updated.
+
+On **17 TabArena datasets** (54 matched dataset–seed pairs), the combined search improved mean test performance over the fixed starting pipeline on **10**, tied on **1** and declined on **6**. It beat raw TabICLv2 on 11 and independent Structured search on 11, **including 9 wins against both**. Combining both branches uses extra search. The results are exploratory because we inspected test results during development. The 21-dataset overview reuses four historical runs.
+
+![Test wins, ties and losses on the 17 datasets](analysis/course/feedback.png)
+
+## Reproduce the main tables offline
+
+The replay uses the Python standard library (tested on 3.9.13 and 3.12.15). It never calls a model, trains a predictor or downloads data. For optional checks and figures use Python 3.12.
+
+```powershell
+git clone https://github.com/songzipines/tfm-rsi-NLP-project.git
+Set-Location tfm-rsi-NLP-project
+python ablation/report.py --check
+```
+
+If you already have the repository, run `git pull --ff-only origin main` on `main` and then the last command. To regenerate the CSVs, run `python ablation/report.py` without `--check`. The expected lines include `F vs B tasks W/T/L 10 1 6` and `F vs structured tasks W/T/L 11 0 6`.
+
+- The replay starts with the [frozen search history](ablation/candidates.json) and [A score archive](ablation/reference_A.json). It replays B/C selection on the same proposals, reconstructs both D/E trajectories, validates the winners against committed selections, and chooses F from validation losses before reading test scores. See [B/C results](results/selection-ablation) and [D/E logs](results/feedback-extension).
+- [Historical comparisons](analysis/latest_21_seed_scores.csv) preserve the source phase of each seed. [Earlier usage](analysis/continuation_usage.csv) is a numeric extract from the two final rounds of A and the four reused tasks. The optional maintainer exporter requires the original local transcripts. Replaying tables does not require them.
+- Outputs include [counts](analysis/course/comparisons.csv), [per-seed scores](analysis/course/seeds.csv), [means and sample variances](analysis/course/scores.csv), [paired differences](analysis/course/paired_gains.csv), [costs](analysis/course/resources.csv), [candidate decisions](analysis/course/candidates.csv) and [sensitivity checks](analysis/course/audit.csv). Empty fields mean unavailable or inapplicable. Use [the evidence guide](docs/course/evidence.md) to interpret the columns.
+- Regenerate the two figures with `python -m pip install matplotlib==3.11.2`, then `python ablation/figures.py`. PNGs and vector PDFs are already in [analysis/course](analysis/course).
+
+## Experiment settings and stronger checks
+
+The final continuation uses TabArena repeat 0, fold 0, sample 0, with three validation folds inside the official training split. The 17 datasets have either two seeds (42, 2026) or six (also 1, 7, 123, 777). Binary tasks use ROC-AUC, multiclass tasks use log loss, and regressions use RMSE. Each dataset gets one vote after averaging its matched seeds. The absolute tie tolerance is 0.000001.
+
+D/E use `deepseek-flash` with high reasoning effort and a 16,384-token output limit per call. Each branch adds two rounds of two proposals per pair. Results were committed on 2026-12-14. The provider alias is recorded without an immutable service revision. TabICL 2.2.0 uses 8 estimators with PyTorch 2.9.1+cu128. [Pinned environment](requirements-experiment.txt) and [model hashes](ablation/candidates.json) document the runtime. The classification and regression checkpoints are dated 2026-02-12. Replay verifies existing measurements. A live rerun may produce different proposals or small GPU-dependent score differences.
+
+The original validators below check branch artifacts. B/C use the standard library. D/E and the optional F export require the experiment dependencies. Use a separate virtual environment. These commands do not run a new experiment.
+
+```powershell
+python ablation/run.py B verify
+python ablation/run.py C verify
+python -m pip install -r requirements-experiment.txt
+python ablation/extend.py D verify
+python ablation/extend.py E verify
+python ablation/extend.py F combine
+```
+
+See [diagnostics](ablation/diagnostics.py), [prompts and selection](ablation/extend.py) and the [data checker](scripts/verify_data.py). The original D/E contributor instructions describe live runs and are unnecessary for preparing the submission.
+
+---
+
+## 历史资料与数据读取
+
+下文保留初期数据说明和九任务试验协议。课程报告采用上面的三折验证和追加实验口径。下文的单次验证切分、候选数和运行命令只适用于早期版本。
 
 三人合作的 NLP 课程作业。项目参考 TabFM-Auto，以固定的 TabICLv2 比较 LLM 自由组织、按模板组织和按验证反馈修改表格预测 pipeline 的效果。
 

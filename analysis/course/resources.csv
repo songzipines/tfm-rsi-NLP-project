@@ -1,0 +1,5 @@
+stage,pairs,calls,prompt_tokens,completion_tokens,total_tokens,model,effort,gpu,evaluated,invalid
+Thinking8,24,48,199837,214000,413837,deepseek-flash,high,NVIDIA GeForce RTX 3060 Laptop GPU,,
+A,54,108,524076,452707,976783,deepseek-flash,high,NVIDIA GeForce RTX 3060 Laptop GPU,,
+D,54,108,704906,789636,1494542,deepseek-flash,high,NVIDIA GeForce RTX 3090,216,0
+E,54,108,690464,654885,1345349,deepseek-flash,high,NVIDIA GeForce RTX 3050 Laptop GPU,213,3
